@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- - Application context definition for JPetStore's business layer. - Contains 
+	bean references to the transaction manager and to the DAOs in - dataAccessContext-local/jta.xml 
+	(see web.xml's "contextConfigLocation"). -->
+<!-- <beans xmlns="http://www.springframework.org/schema/beans" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" 
+	xmlns:context="http://www.springframework.org/schema/context" xmlns:util="http://www.springframework.org/schema/util" 
+	xsi:schemaLocation="http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd 
+	http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd 
+	http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util.xsd"> -->
+
+<beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:mvc="http://www.springframework.org/schema/mvc"
+	xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:aop="http://www.springframework.org/schema/aop"
+	xsi:schemaLocation="
+		http://www.springframework.org/schema/mvc
+        http://www.springframework.org/schema/mvc/spring-mvc.xsd
+       	http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd
+        http://www.springframework.org/schema/aop   
+       http://www.springframework.org/schema/aop/spring-aop.xsd">
+
+	<bean
+		class="org.springframework.scheduling.quartz.SchedulerFactoryBean">
+		<property name="triggers">
+			<list>
+				<!-- <ref bean="cronTrigercentralDBProductionDataToCSVFile" />
+				<ref bean="cronTrigGenerateWeeklyReportOfSeedsUIDcodes" /> -->
+			</list>
+
+		</property>
+	</bean>
+
+	<!-- <bean id="alertOneMonthSchedular" class="com.ams.services.AlertOneMonthSchedular"></bean> -->
+	<!-- <bean id="centralDBProductionDataToCSVFile_REF"
+		class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+		<property name="targetObject" ref="schedulerService" />
+		<property name="targetMethod"
+			value="generateCSVFilesAndUploadToFTPServer" />
+		<property name="concurrent" value="false" />
+	</bean>
+	<bean id="cronTrigercentralDBProductionDataToCSVFile"
+		class="org.springframework.scheduling.quartz.CronTriggerFactoryBean">
+		<property name="jobDetail"
+			ref="centralDBProductionDataToCSVFile_REF" />
+		<property name="cronExpression" value="0 45 13 1/1 * ? *" />
+
+	</bean>
+
+	<bean id="cronTrigGenerateWeeklyReportOfSeedsUIDcodes"
+		class="org.springframework.scheduling.quartz.CronTriggerFactoryBean">
+		<property name="jobDetail" ref="WeeklyReportOfSeedsUIDcodes" />
+		<property name="cronExpression" value="0 0 1 5 1/1 ? *" /> On Every month 5th 1AM
+		<property name="cronExpression" value="0 20 5 ? * MON,TUE" />  On Every Monday 5:20AM
+		<property name="cronExpression"
+			value="0 47 11,12,15 1/1 * ? *" />
+	</bean>
+	<bean id="WeeklyReportOfSeedsUIDcodes"
+		class="org.springframework.scheduling.quartz.MethodInvokingJobDetailFactoryBean">
+		<property name="targetObject" ref="schedulerService" />
+		<property name="targetMethod"
+			value="generateWeeklyReportOfSeedsUIDcodes" />
+		<property name="concurrent" value="false" />
+	</bean> -->
+	
+</beans>
+

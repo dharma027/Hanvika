@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app id="VPCS" version="2.4" xmlns="http://java.sun.com/xml/ns/j2ee"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://java.sun.com/xml/ns/j2ee http://java.sun.com/xml/ns/j2ee/web-app_2_4.xsd">
+
+	<jsp-config>
+    	<taglib>
+      		<taglib-uri>/spring</taglib-uri>
+      		<taglib-location>/resources/tld/spring-form.tld</taglib-location>
+    	</taglib>
+  	</jsp-config>
+	
+	<display-name>SynergyCodesGen</display-name>
+	<description>SynergyCodesGen</description>
+	
+	<context-param>
+		<param-name>webAppRootKey</param-name>
+		<param-value>SynergyCodesGen</param-value>
+	</context-param>
+	
+	<context-param> 
+	   <description>Location to store uploaded file</description> 
+	   <param-name>file-upload</param-name> 
+	   <param-value>c:\data\</param-value> 
+	</context-param>
+	
+	
+	<!-- ***************************************************************************************** -->
+	<!-- LOG4J Configuration -->
+	<!-- ***************************************************************************************** -->
+
+	<listener>
+		<listener-class>org.springframework.web.util.Log4jConfigListener</listener-class>
+	</listener>
+
+	<context-param>
+		<param-name>log4jConfigLocation</param-name>
+		<param-value>classpath:envSettings.properties</param-value>
+	</context-param>
+
+	<listener>
+		<listener-class>org.springframework.web.context.ContextLoaderListener</listener-class>
+	</listener>
+
+	<!-- ***************************************************************************************** -->
+	<!-- Spring MVC Configuration -->
+	<!-- ***************************************************************************************** -->
+	
+    <servlet> 
+        <servlet-name>SynergyCodesGen</servlet-name> 
+        <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class> 
+        <load-on-startup>1</load-on-startup> 
+    </servlet> 
+
+    <servlet-mapping> 
+        <servlet-name>SynergyCodesGen</servlet-name> 
+        <url-pattern>/</url-pattern>  
+    </servlet-mapping> 
+     
+    
+	<!-- ***************************************************************************************** -->
+	<!-- Default Configurations -->
+	<!-- ***************************************************************************************** -->
+
+	<welcome-file-list>
+		<welcome-file>/WEB-INF/jsps/login.jsp</welcome-file>
+	</welcome-file-list>
+
+	<session-config>
+        <session-timeout>-1</session-timeout>
+    </session-config>
+		<filter>  
+		    <filter-name>encodingFilter</filter-name>  
+		    <filter-class>org.springframework.web.filter.CharacterEncodingFilter</filter-class>  
+		    <init-param>  
+		       <param-name>encoding</param-name>  
+		       <param-value>UTF-8</param-value>  
+		    </init-param>  
+		    <init-param>  
+		       <param-name>forceEncoding</param-name>  
+		       <param-value>true</param-value>  
+		    </init-param>  
+		</filter>  
+		<filter-mapping>  
+		    <filter-name>encodingFilter</filter-name>  
+		    <url-pattern>/*</url-pattern>  
+		</filter-mapping>
+
+
+
+        <filter>
+            <filter-name>CORS</filter-name>
+            <filter-class>com.thetransactioncompany.cors.CORSFilter</filter-class>
+            <init-param>
+             <param-name>cors.allowOrigin</param-name>
+                <param-value>*</param-value>
+            </init-param>
+            <init-param>
+                <param-name>cors.supportedMethods</param-name>
+                <param-value>GET, POST, HEAD, PUT, DELETE</param-value>
+            </init-param>
+            <init-param>
+                <param-name>cors.supportedHeaders</param-name>
+                <param-value>Accept, Origin, X-Requested-With, Content-Type, Last-Modified</param-value>
+            </init-param>
+            <init-param>
+                <param-name>cors.exposedHeaders</param-name>
+                <param-value>Set-Cookie</param-value>
+            </init-param>
+            <init-param>
+                <param-name>cors.supportsCredentials</param-name>
+                <param-value>true</param-value>
+            </init-param>
+        </filter>
+
+        <filter-mapping>
+            <filter-name>CORS</filter-name>
+            <url-pattern>/*</url-pattern>
+        </filter-mapping>
+
+	<!-- ***************************************************************************************** -->
+	<!-- Hibernate Session Filter Configuration -->
+	<!-- ***************************************************************************************** -->
+
+	<filter>
+		<filter-name>hibernateFilter</filter-name>
+		<filter-class>org.springframework.orm.hibernate5.support.OpenSessionInViewFilter</filter-class>
+		<init-param>
+			<param-name>sessionFactoryBeanName</param-name>
+			<param-value>sessionFactory</param-value>
+		</init-param>
+		<init-param>
+			<param-name>singleSession</param-name>
+			<param-value>true</param-value>
+		</init-param>
+		<init-param>
+			<param-name>flushMode</param-name>
+			<param-value>MANUAL</param-value>
+		</init-param>
+
+	</filter>
+	
+	<filter-mapping>
+		<filter-name>hibernateFilter</filter-name>
+		<url-pattern>/*</url-pattern>
+	</filter-mapping>
+	
+	<!-- ***************************************************************************************** -->
+	<!-- GZip Filter Configuration -->
+	<!-- ***************************************************************************************** -->
+	
+	<filter>
+		<filter-name>gZip</filter-name>
+		<filter-class>com.hanvika.web.filters.GZIPFilter</filter-class>
+	</filter>
+	
+	<filter-mapping>
+		<filter-name>gZip</filter-name>
+		<url-pattern>*.htm</url-pattern>
+	</filter-mapping>
+	<filter-mapping>
+		<filter-name>gZip</filter-name>
+		<url-pattern>*.css</url-pattern>
+	</filter-mapping>
+
+	<filter-mapping>
+		<filter-name>gZip</filter-name>
+		<url-pattern>*.js</url-pattern>
+	</filter-mapping>
+
+	<filter-mapping>
+		<filter-name>gZip</filter-name>
+		<url-pattern>*.jsp</url-pattern>
+	</filter-mapping>
+
+	<filter-mapping>
+		<filter-name>gZip</filter-name>
+		<url-pattern>*.png</url-pattern>
+	</filter-mapping>
+
+	<filter-mapping>
+		<filter-name>gZip</filter-name>
+		<url-pattern>*.jpg</url-pattern>
+	</filter-mapping>
+
+	<filter-mapping>
+		<filter-name>gZip</filter-name>
+		<url-pattern>*.gif</url-pattern>
+	</filter-mapping>
+	
+	
+	<!-- <error-page>
+		<exception-type>java.lang.Throwable</exception-type>
+	    <location>/WEB-INF/jsps/InternalServerError.jsp</location> 
+	</error-page> -->
+	
+	<!-- ***************************************************************************************** -->
+	<!-- CKEDITOR Configuration -->
+	<!-- ***************************************************************************************** -->
+	
+	<servlet>
+	<servlet-name>ConnectorServlet</servlet-name>
+		<servlet-class>com.ckfinder.connector.ConnectorServlet</servlet-class>
+		<init-param>
+			<description>
+				Path to configuration file can be relative path inside application,
+				absolute path on local file system or UNC path.
+			</description>
+			<param-name>XMLConfig</param-name>
+			<param-value>/WEB-INF/config.xml</param-value>
+		</init-param>
+		<init-param>
+			<param-name>debug</param-name>
+			<param-value>false</param-value>
+		</init-param>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+	<servlet-mapping>
+		<servlet-name>ConnectorServlet</servlet-name>
+		<url-pattern>
+			/ProductInfoGlobal/ckfinder/core/connector/java/connector.java
+		</url-pattern>
+	</servlet-mapping>
+
+</web-app>

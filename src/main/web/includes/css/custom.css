@@ -1,0 +1,269 @@
+.danger{ 
+color:red;
+}
+.error{
+    color: red;
+    font-size: 12px;	
+	    padding-top: 0.3rem;
+}
+.error-border{ 
+	border:1px solid red !important;
+}
+.Statuserror{
+    color: red; 
+	
+}
+
+
+.form_input{
+justify-content:right!important;
+display:flex!important;
+margin-bottom:1rem
+}
+
+.plant_label{
+margin-right: 1.2rem;
+ margin-top: 0.8rem;
+ font-weight: 600;	
+}
+.custom-btn{ 
+	color: #fff;
+    cursor: pointer;
+}
+.custom-navbar ul.navbar-nav li.nav-item .nav-link { 
+	padding:0;
+	cursor:pointer;
+} 
+.ajax-loader{	
+  position: fixed;
+  top: 0;
+  z-index: 100;
+  width: 100%;
+  height:100%;
+  display: none;
+  background: rgba(0,0,0,0.6);
+}
+.cv-spinner {
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;  
+}
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px #ddd solid;
+  border-top: 4px #2e93e6 solid;
+  border-radius: 50%;
+  animation: sp-anime 0.8s infinite linear;
+}
+@keyframes sp-anime {
+  100% { 
+    transform: rotate(360deg); 
+  }
+}
+.is-hide{
+  display:none;
+}
+.forgotpswd{
+   text-align: center;
+    font-size: 18px !important;
+    color: #2091d9;
+    font-weight: 700 !important;
+    line-height: 0px !important;
+    padding-top: 1rem;
+
+}
+.login-screen .login-box {
+    padding: 1.5rem !important;
+}
+.hint{
+
+font-size: 10px;
+color: #eee; 
+}
+.sucessicon{ 
+	font-size: 20px;
+    color: #fff;
+    line-height: 20px;
+    vertical-align: sub;
+}
+.erroricon{ 
+	font-size: 20px;
+    color: #fff;
+    line-height: 20px;
+    vertical-align: sub;
+}
+.sucessText{
+	font-size: 20px; 
+	 color: green;
+}
+.errorText{
+	font-size: 20px; 
+	 color: red;
+} 
+
+.error-printstatus{
+	font-size: 18px; 
+	 color: red;
+	 font-weight:700;
+	
+}
+.sucess-printstatus{
+	
+	font-size: 18px; 
+	 color: green;
+	 font-weight:700;
+}
+.disable-icon{
+	
+	    background:#ddd !important;
+    pointer-events: none;
+}
+
+/* ============================= */
+/*        SYNERGY UI THEME       */
+/* ============================= */
+
+:root {
+    --synergy-blue: #1f4e8c;
+    --synergy-green: #39b54a;
+    --synergy-light-bg: #f4f8fb;
+    --synergy-card-bg: #ffffff;
+    --synergy-text-dark: #2c3e50;
+}
+
+/* ===== Page Background ===== */
+body {
+    background: linear-gradient(135deg, #eef5fb 0%, #f6fbf4 100%);
+    font-family: 'Segoe UI', sans-serif;
+    color: var(--synergy-text-dark);
+}
+
+/* ===== Headings ===== */
+h1, h2, h3, h4, h5 {
+    color: var(--synergy-blue);
+    font-weight: 600;
+}
+
+/* ===== Buttons Upgrade ===== */
+button,
+.btn,
+input[type="submit"] {
+    border-radius: 30px !important;
+    padding: 8px 22px !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* Primary Buttons */
+.btn-primary,
+button.primary {
+    background: linear-gradient(90deg, var(--synergy-blue), var(--synergy-green));
+    border: none;
+    color: #fff;
+}
+
+.btn-primary:hover,
+button.primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* ===== Dashboard Tiles / Boxes ===== */
+.dashboard-box,
+.card,
+.tile,
+.panel {
+    background: var(--synergy-card-bg);
+    border-radius: 18px !important;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
+    border: none !important;
+    transition: all 0.3s ease;
+}
+
+.dashboard-box:hover,
+.card:hover,
+.tile:hover,
+.panel:hover {
+    transform: translateY(-6px);
+}
+
+/* ===== Tables Modern Look ===== */
+table {
+    background: #fff;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+/* table thead { */
+/*     background: linear-gradient(90deg, var(--synergy-blue), var(--synergy-green)); */
+/*     color: #fff; */
+/* } */
+
+
+.table thead {
+    background: linear-gradient(90deg, #1f4e8c, #39b54a);
+    color: #ffffff;
+}
+
+table th {
+    border: none !important;
+    font-weight: 500;
+}
+
+table td {
+    border-color: #eef1f5 !important;
+}
+
+/* ===== Navigation Bar Enhancement ===== */
+.navbar,
+.header,
+.topbar {
+    background: #ffffff !important;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+}
+
+/* Active Menu Highlight */
+.navbar a.active,
+.nav-link.active {
+    color: var(--synergy-green) !important;
+    font-weight: 600;
+}
+
+/* ===== Links ===== */
+a {
+    color: var(--synergy-blue);
+    transition: 0.3s;
+}
+
+a:hover {
+    color: var(--synergy-green);
+    text-decoration: none;
+}
+
+/* ===== Form Controls ===== */
+input,
+select,
+textarea {
+    border-radius: 12px !important;
+    border: 1px solid #dde6ef !important;
+    padding: 8px 12px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--synergy-green) !important;
+    box-shadow: 0 0 0 3px rgba(57,181,74,0.1);
+}
+
+/* ===== Section Spacing ===== */
+.section,
+.container,
+.content-wrapper {
+    padding-top: 20px;
+    padding-bottom: 20px;
+}
+
+

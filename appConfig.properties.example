@@ -1,0 +1,184 @@
+#***********************************************************************************#
+# 							THEME CONFIGURATION										#
+#***********************************************************************************#
+
+THEME = green
+
+default_bgColor = 5a5a5a
+default_btnBgColor = 0e63a4
+default_btnFontColor = fff
+
+blue_bgColor = 2476A9
+blue_btnBgColor = f5eb17
+blue_btnFontColor = ffffff
+
+gv_bgColor = 773B3A
+gv_btnBgColor = D07876
+gv_btnFontColor = fff
+
+green_bgColor =  05334A
+green_btnBgColor = 05334A
+green_btnFontColor = ffffff
+green_bgImage = (./images/homeheader1.png)
+
+
+THEME_API_OVERRIDE = dn
+THEME_CUSTOM = dn
+
+dn_windowHeader = 427730
+dn_panelHeader = EAEAEA
+dn_btnBgColor = 427730
+dn_btnFontColor = ffffff
+dn_bgColor = 427730
+
+GENERATED_BY=d
+VERSION_NAME=a
+VERSION_CODE=1
+NO_OF_CODES_FOR_LOT=100000
+
+SEC_CODE_GENERATED_BY=d
+SEC_CODE_VERSION_NAME=a
+SEC_CODE_VERSION_CODE=1
+SEC_CODE_NO_OF_CODES_FOR_LOT=100000
+
+SEED_CODES_REPORT_MAIL_CONTENT =  <br/><br/> Regards, <br/><br/> SSM PHI Seeds
+
+ERROR_CODE = 500
+ERROR_MESSAGE = Failure
+
+SUCCESS_CODE = 200
+SUCCESS_MESSAGE = Success
+
+INVALID_SECURITY_KEY_CODE=CHANGE_ME
+INVALID_SECURITY_KEY=CHANGE_ME
+
+sftp.remoteHost=
+sftp.username=CHANGE_ME
+sftp.password=CHANGE_ME
+sftp.port=22
+cortovaSheedsFilePath=/csdsftp/Production_QRCODE/
+
+CSV_UPLOAD_PATH = D:/JAVA_PROJECTS/TRUNK/SeedCodes/out/war/csvFiles/
+CORTEVA_SEEDS_PRIMARY_CODES_CSV_PATH = /csdsftp/Production_QRCODE/
+
+
+
+REPORTS_DOWNLOAD_PATH = http://localhost:9090/SeedCodes/reports/
+REPORTS_UPLOAD_PATH = D:/JAVA_PROJECTS/TRUNK/SeedCodes/out/war/reports/
+REPORT_EMAIL_IDS=
+REPORT_EMAIL_IDS_CCADDRESS=
+REPORT_MAIL_CONTENT2 =  <br/><br/> Regards, <br/><br/> Seeds Production Support Team, <br/>DN.
+
+
+
+
+
+EXCEL_UPLOAD_PATH = D:/TEST/2025/UploadExcelFiles/
+
+# SMS API configuration properties
+ACCOUNT_ID = QYa6LAHBsDq6d3bzLN8G
+AUTH_TOKEN=CHANGE_ME
+SENDER_ID = DNTECH
+NOTIFY_URL = https://www.domainname.com/notifyurl
+ALLERT_MESSAGE=  is your Login OTP. DON'T SHARE this with anyone. OTP valid for 3 mins. Shakthi Seeds - DN.
+SMS_URL =https://restapi.smscountry.com/v0.1/Accounts/QYa6LAHBsDq6d3bzLN8G/SMSes/
+REQUEST_METHOD=POST
+REQUEST_MAPPING=API
+CONTENT_TYPE=application/json
+AUTH_BASIC=
+ENCODING_VALUE=utf-8
+MESSAGE=Message
+UNKNOWN_ERROR = Unknown error
+ERROR_MESSAGE = Failure
+SUCCESS_MESSAGE = Success
+
+STATIC_MOBILE_NUMBER=9550986390
+STATIC_EMAIL_ID=dharma.routhu009@gmail.com
+#SMS_URL = https://restapi.smscountry.com/v0.1/Accounts/
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USERNAME=CHANGE_ME
+SMTP_PASSWORD=CHANGE_ME
+
+ALREADY_RUNNING_CODE=402
+CONNECTION_ERROR_CODE=401
+
+#live
+#IMAGE_PATH=/var/www/java/dn/includes/images/
+#PDF_PATH= /var/www/java/dn/includes/pdf/
+
+#local
+#IMAGE_PATH=http://localhost:8085/dnQrCodeGen/includes/images/
+#PDF_PATH=http://localhost:8085/dnQrCodeGen/includes/pdf/
+
+
+
+
+# ===============================
+# FILE STORAGE PATHS (DISK PATH)
+# ===============================
+IMAGE_UPLOAD_DIR=D:/TEST/2026/BRANCH/DN_QR_CODE_GEN_001/out/war/includes/images/
+PDF_UPLOAD_DIR=D:/TEST/2026/BRANCH/DN_QR_CODE_GEN_001/out/war/includes/pdf/
+
+# ===============================
+# FILE ACCESS URL (BROWSER PATH)
+# ===============================
+#IMAGE_ACCESS_URL=http://localhost:8085/dnQrCodeGen/includes/images/
+#PDF_ACCESS_URL=http://localhost:8085/dnQrCodeGen/includes/pdf/
+
+VALIDATE_PRODUCT_WEB_PAGE=validatePrimaryProductDetails2
+#VALIDATE_PRODUCT_WEB_PAGE=validatePrimaryProductDetails
+IMAGE_ACCESS_URL=http\://localhost:8085/ServerApplication/ProductImages/
+PDF_ACCESS_URL=http\://localhost:8085/ServerApplication/ProductLeafLetPdfs/
+#LEAFLET_PATH=http://10.20.0.79:8085/ServerApplication/ProductLeafLetPdfs/
+#PRODUCT_IMAGE_PATH=http://10.20.0.79:8085/ServerApplication/ProductImages/
+#LEAFLET_PATH=http://13.236.184.34/ServerApplication/ProductLeafLetPdfs/
+#PRODUCT_IMAGE_PATH=http://13.236.184.34/ServerApplication/ProductImages/
+#PRODUCT_IMAGE_PATH=http://localhost:8085/ServerApplication/ProductImages/
+#LEAFLET_PATH=http://localhost:8085/ServerApplication/ProductLeafLetPdfs/
+
+#IMAGE_PATH=D:/TEST/2026-27/ServerApplication/ProductImages/
+#PDF_PATH=D:/TEST/2026-27/ServerApplication/ProductLeafLetPdfs/
+
+# =========================================================
+# PRODUCT IMAGE / LEAFLET CONFIGURATION
+# =========================================================
+
+# Physical paths - files save avvadaniki
+IMAGE_PATH=D:/TEST/2026-27/ServerApplication/out/war/ProductImages/
+PDF_PATH=D:/TEST/2026-27/ServerApplication/out/war/ProductLeafLetPdfs/
+
+# Browser URLs - files view/download cheyadaniki
+PRODUCT_IMAGE_PATH=http\://localhost:8085/ServerApplication/ProductImages/
+LEAFLET_PATH=http\://localhost:8085/ServerApplication/ProductLeafLetPdfs/
+#---- dn static url----
+VALIDATE_STATIC_URL1=sa1On5lGptBEoRlPaa012025
+VALIDATE_STATIC_URL2=sa1On5lGptBEoRlPaa022025
+VALIDATE_STATIC_URL3=sa1On5lGptBEoRlPaa032025
+VALIDATE_STATIC_URL4=sa1On5lGptBEoRlPaa042025
+VALIDATE_STATIC_URL5=sa1On5lGptBEoRlPaa052025
+
+STATIC_SERIAL_NUMBER=10000000009
+VALIDATE_PRODUCT_STATIC_WEB_PAGE=validatePrimaryStaticWebPage2
+STATIC_LEAFLET_PATH=http://10.20.0.79:8085/ServerApplication/ProductLeafLetPdfs/1776672964483_leaflet_Imazethapyr_10__SL-Weedsyn_Lft.pdf	    
+UID_BY = DN
+
+
+#SERVER_TYPE_FOR_QUERY_EXECUTION=LIVE
+#SERVER_TYPE = LIVE
+SERVER_TYPE_FOR_QUERY_EXECUTION=UAT
+SERVER_TYPE = UAT
+#live
+SSPL_LIVE_JDBC_DRIVER=com.mysql.cj.jdbc.Driver
+SSPL_LIVE_DB_URL=jdbc:mysql://localhost:3307/synergycodegen?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&rewriteBatchedStatements=true
+SSPL_LIVE_USER=CHANGE_ME
+SSPL_LIVE_PASS=mysql
+
+#uat			
+SSPL_UAT_JDBC_DRIVER=com.mysql.cj.jdbc.Driver
+SSPL_UAT_DB_URL=jdbc:mysql://localhost:3307/synergycodegen?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&rewriteBatchedStatements=true
+SSPL_UAT_USER=CHANGE_ME
+SSPL_UAT_PASS=mysql
+
+
+

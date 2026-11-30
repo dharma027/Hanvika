@@ -1,0 +1,59 @@
+name: Deploy ServerApplication
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    name: Build and Deploy to AWS
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Deploy to AWS EC2
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_USER: ${{ secrets.EC2_USER }}
+          EC2_SSH_KEY_B64: ${{ secrets.EC2_SSH_KEY_B64 }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+
+          echo "$EC2_SSH_KEY_B64" | base64 -d > ~/.ssh/ec2_deploy_key
+          chmod 600 ~/.ssh/ec2_deploy_key
+
+          ssh-keygen -y -f ~/.ssh/ec2_deploy_key > /dev/null
+
+          ssh-keyscan -H "$EC2_HOST" >> ~/.ssh/known_hosts
+
+          ssh -i ~/.ssh/ec2_deploy_key "$EC2_USER@$EC2_HOST" << 'EOF'
+            set -e
+
+            cd /home/ec2-user/ServerApplication
+
+            echo "===== Pulling latest code ====="
+            git pull --ff-only origin main
+
+            echo "===== Cleaning previous build ====="
+            ant clean
+
+            echo "===== Building application ====="
+            ant build
+
+            echo "===== Generating WAR ====="
+            ant generate.war
+
+            echo "===== Deploying WAR ====="
+            cp out/ServerApplication.war /opt/tomcat85/webapps/ServerApplication.war
+
+            echo "===== Restarting Tomcat ====="
+            /opt/tomcat85/bin/shutdown.sh || true
+            sleep 5
+            /opt/tomcat85/bin/startup.sh
+
+            echo "===== Deployment completed ====="
+          EOF

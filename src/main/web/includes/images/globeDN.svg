@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 160" width="100%" height="100%">
+  <defs>
+    <!-- Gradients for the 'S' emblem to match the corporate color scheme -->
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8cc63f" />
+      <stop offset="100%" stop-color="#4cb848" />
+    </linearGradient>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b72b5" />
+      <stop offset="100%" stop-color="#00539f" />
+    </linearGradient>
+  </defs>
+
+  <!-- Left 'S' Icon Mark -->
+  <g transform="translate(10, 5)">
+    <!-- Top Green Swirl & Leaf -->
+    <path d="M 45 10 C 25 10, 10 25, 10 45 C 10 52, 12 58, 15 64 C 20 54, 30 46, 45 46 Z" fill="url(#greenGrad)" />
+    
+    <!-- Outer Blue 'S' Structure -->
+    <path d="M 15 64 C 8 50, 8 30, 22 18 C 32 10, 48 10, 60 16 C 50 14, 35 18, 26 28 C 17 38, 18 52, 25 64 Z" fill="url(#blueGrad)" />
+
+    <!-- Center Tree/Clover Emblem Inside 'S' -->
+    <g transform="translate(28, 42) scale(0.65)">
+      <!-- Tree Trunk -->
+      <path d="M 12 28 L 12 42 C 12 44, 15 44, 15 42 L 15 28 Z" fill="#2b72b5" />
+      <!-- Clover Leaves -->
+      <circle cx="13.5" cy="20" r="6" fill="#4cb848" />
+      <circle cx="8" cy="26" r="5.5" fill="#4cb848" />
+      <circle cx="19" cy="26" r="5.5" fill="#4cb848" />
+    </g>
+
+    <!-- Lower Green Swirl -->
+    <path d="M 15 86 C 8 100, 12 120, 26 132 C 38 142, 58 142, 72 130 C 62 134, 45 132, 34 122 C 22 110, 20 95, 15 86 Z" fill="url(#greenGrad)" />
+    
+    <!-- Lower Blue Swirl -->
+    <path d="M 30 134 C 45 145, 65 142, 78 128 C 88 118, 90 102, 82 88 C 76 98, 68 110, 56 118 C 45 125, 35 130, 30 134 Z" fill="url(#blueGrad)" />
+    
+    <!-- Trademark Symbol -->
+    <circle cx="92" cy="20" r="5" fill="none" stroke="#2b72b5" stroke-width="1.5" />
+    <text x="92" y="23.5" font-family="Arial, sans-serif" font-size="7" font-weight="bold" fill="#2b72b5" text-anchor="middle">R</text>
+  </g>
+
+  <!-- Typography: "Synergy" -->
+  <text x="135" y="112" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="82" font-weight="700" fill="#00539f" letter-spacing="-1">Synergy</text>
+
+  <!-- Right Floral / Sunburst Element -->
+  <g transform="translate(460, 75)">
+    <!-- 8-Petal Leaf Motif -->
+    <path d="M 0 0 C -5 -25, 15 -45, 25 -40 C 35 -35, 25 -10, 0 0 Z" fill="#8cc63f" transform="rotate(0)" />
+    <path d="M 0 0 C -5 -25, 15 -45, 25 -40 C 35 -35, 25 -10, 0 0 Z" fill="#8cc63f" transform="rotate(45)" />
+    <path d="M 0 0 C -5 -25, 15 -45, 25 -40 C 35 -35, 25 -10, 0 0 Z" fill="#8cc63f" transform="rotate(90)" />
+    <path d="M 0 0 C -5 -25, 15 -45, 25 -40 C 35 -35, 25 -10, 0 0 Z" fill="#8cc63f" transform="rotate(135)" />
+    <path d="M 0 0 C -5 -25, 15 -45, 25 -40 C 35 -35, 25 -10, 0 0 Z" fill="#8cc63f" transform="rotate(180)" />
+    <path d="M 0 0 C -5 -25, 15 -45, 25 -40 C 35 -35, 25 -10, 0 0 Z" fill="#8cc63f" transform="rotate(225)" />
+    <path d="M 0 0 C -5 -25, 15 -45, 25 -40 C 35 -35, 25 -10, 0 0 Z" fill="#8cc63f" transform="rotate(270)" />
+    <path d="M 0 0 C -5 -25, 15 -45, 25 -40 C 35 -35, 25 -10, 0 0 Z" fill="#8cc63f" transform="rotate(315)" />
+  </g>
+</svg>
