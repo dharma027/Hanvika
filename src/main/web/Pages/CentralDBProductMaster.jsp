@@ -159,7 +159,7 @@
         }
     </style>
 </head>
-<body>
+<body class="hanvika-admin-page">
     <div class="loader-overlay" id="pageLoader" style="display: none;">
         <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
             <span class="visually-hidden">Loading...</span>
@@ -276,9 +276,9 @@
     </div>
 
     <!-- ADD / EDIT MODAL -->
-    <div class="modal fade" id="productFormModal" tabindex="-1" aria-hidden="true">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content border-0 shadow-lg rounded-4">
+    <div class="modal fade" id="productFormModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable hanvika-form-dialog hanvika-product-dialog">
+            <div class="modal-content border-0 shadow-lg rounded-4 hanvika-modal">
                 <div class="modal-header bg-light">
                     <h5 class="modal-title font-weight-bold" id="formModalTitle">Add Hanvika Product</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -286,7 +286,7 @@
                 <form id="productForm" >
                     <input type="hidden" id="editProductId" name="id">
                     <div class="modal-body p-4"><div id="formErrorAlert" class="alert alert-danger d-none"></div>
-                        <div class="row g-3">
+                        <div class="row g-3 hanvika-four-field-grid">
                             <div class="col-md-6">
                                 <label class="form-label small font-weight-bold">Product Name <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="productName" required>
@@ -298,29 +298,10 @@
                             <div class="col-md-6"><label class="form-label">Product category *</label><input class="form-control" id="productCategory" required placeholder="Botanical Extract"></div>
                             <div class="col-md-6"><label class="form-label">Gazette notification number & date *</label><input class="form-control" id="gazetteNotification" required></div>
                             <div class="col-md-6"><label class="form-label">TG / licence number *</label><input class="form-control" id="licNumber" required></div>
-                            <div class="col-12"><label class="form-label">Composition *</label><textarea class="form-control" id="compositionDetails" rows="3" required placeholder="Ingredient — content; one per line"></textarea></div>
-                            <div class="col-12"><label class="form-label">Specifications *</label><textarea class="form-control" id="specificationDetails" rows="3" required placeholder="Parameter — value; one per line"></textarea></div>
                             <div class="col-md-6"><label class="form-label">Name of crop *</label><input class="form-control" id="cropName" required></div>
                             <div class="col-md-6"><label class="form-label">Dosage *</label><input class="form-control" id="dosage" required></div>
                             <div class="col-md-6"><label class="form-label">Registration number *</label><input class="form-control" id="registratonNumber" required></div>
                             <div class="col-md-6"><label class="form-label">Cautionary symbol text *</label><input class="form-control" id="cautionarySymbol" required></div>
-                            <div class="col-md-6">
-                                <label class="form-label">Product image</label>
-                                <input type="file" class="form-control" id="productImageFile" accept="image/*">
-                                <small class="text-muted" id="currentProductImage">Optional. Choose an image file.</small>
-                                <small class="text-muted text-break d-block" id="savedProductImagePath">No saved file path.</small>
-                                <a id="existingProductImageLink" class="d-none small d-block mt-1" target="_blank" rel="noopener">View saved image</a>
-                                <img id="existingProductImagePreview" class="d-none mt-2" alt="Saved product image preview" style="max-width:120px;max-height:100px;object-fit:contain;border:1px solid #dee2e6;border-radius:6px;padding:4px">
-                                <input type="hidden" id="productImagePath">
-                            </div>
-                            <div class="col-md-6">
-                                <label class="form-label">Product leaflet</label>
-                                <input type="file" class="form-control" id="leafletFile" accept="application/pdf,image/*">
-                                <small class="text-muted" id="currentLeaflet">Optional. Choose a PDF or image file.</small>
-                                <small class="text-muted text-break d-block" id="savedLeafletPath">No saved file path.</small>
-                                <a id="existingLeafletLink" class="d-none small d-block mt-1" target="_blank" rel="noopener">Open saved leaflet</a>
-                                <input type="hidden" id="leafLetPAth">
-                            </div>
                             <div class="col-md-6">
                                 <label class="form-label small font-weight-bold">Technical / Generic Name</label>
                                 <input type="text" class="form-control" id="productTechnicalName">
@@ -376,6 +357,25 @@
                                     <option value="false">Inactive</option>
                                 </select>
                             </div>
+                            <div class="col-12"><label class="form-label">Composition *</label><textarea class="form-control" id="compositionDetails" rows="3" required placeholder="Ingredient — content; one per line"></textarea></div>
+                            <div class="col-12"><label class="form-label">Specifications *</label><textarea class="form-control" id="specificationDetails" rows="3" required placeholder="Parameter — value; one per line"></textarea></div>
+                            <div class="col-md-6">
+                                <label class="form-label">Product image</label>
+                                <input type="file" class="form-control" id="productImageFile" accept="image/*">
+                                <small class="text-muted" id="currentProductImage">Optional. Choose an image file.</small>
+                                <small class="text-muted text-break d-block" id="savedProductImagePath">No saved file path.</small>
+                                <a id="existingProductImageLink" class="d-none small d-block mt-1" target="_blank" rel="noopener">View saved image</a>
+                                <img id="existingProductImagePreview" class="d-none mt-2" alt="Saved product image preview" style="max-width:120px;max-height:100px;object-fit:contain;border:1px solid #dee2e6;border-radius:6px;padding:4px">
+                                <input type="hidden" id="productImagePath">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Product leaflet</label>
+                                <input type="file" class="form-control" id="leafletFile" accept="application/pdf,image/*">
+                                <small class="text-muted" id="currentLeaflet">Optional. Choose a PDF or image file.</small>
+                                <small class="text-muted text-break d-block" id="savedLeafletPath">No saved file path.</small>
+                                <a id="existingLeafletLink" class="d-none small d-block mt-1" target="_blank" rel="noopener">Open saved leaflet</a>
+                                <input type="hidden" id="leafLetPAth">
+                            </div>
                         </div>
                     </div>
                     <div class="modal-footer bg-light">
@@ -390,7 +390,7 @@
     <!-- VIEW DETAILS MODAL -->
     <div class="modal fade" id="viewDetailsModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-content border-0 shadow-lg rounded-4 hanvika-modal">
                 <div class="modal-header bg-light">
                     <h5 class="modal-title font-weight-bold"><i class="fa-solid fa-eye me-2 text-primary"></i>Hanvika Product Specification</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>

@@ -339,7 +339,7 @@ function fetchMetricDetailsForSingleProduct(payload) {
                     expDate: 'N/A',
                     imagePath: null,
                     cautionarySymbol: 'CAUTION',
-                    manufacturerName: 'DN Solutions Hyderabad Pvt. Ltd.'
+                    manufacturerName: 'Hanvika'
                 }));
             }
 
@@ -937,7 +937,7 @@ function populateAdvancedProductSpecs(index) {
     const expDate = formatDateOnly(dataObj.expDate);
     const mrp = formatINR(dataObj.mrp);
     const uPrice = parseFloat(dataObj.unitPrice || 0).toLocaleString('en-IN', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
-    const mfgBy = dataObj.manufacturerName || "DN Solutions Hyderabad Pvt. Ltd.";
+    const mfgBy = dataObj.manufacturerName || "Hanvika";
     const care = dataObj.customerCareDetails || "8143602769 (dharma.routhu009@gmail.com)";
 
     let html = `
@@ -1039,7 +1039,7 @@ function triggerExcelExportRoute(gridTargetKey, optionalRowParam) {
         type: "GET",
         xhrFields: { responseType: "blob" },
         success: function(blob, status, xhr) {
-            let filename = "Synergy_Product_Summary.xlsx";
+            let filename = "Hanvika_Product_Summary.xlsx";
             const disposition = xhr.getResponseHeader("Content-Disposition");
             if (disposition && disposition.indexOf("attachment") !== -1) {
                 const filenameRegex = /filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/;
@@ -1114,7 +1114,7 @@ function triggerContextAwareDownload(defaultType) {
         type: "GET",
         xhrFields: { responseType: "blob" },
         success: function(blob, status, xhr) {
-            let filename = "Synergy_Enterprise_Report.xlsx";
+            let filename = "Hanvika_Enterprise_Report.xlsx";
 
             const disposition = xhr.getResponseHeader("Content-Disposition");
             if (disposition && disposition.indexOf("attachment") !== -1) {

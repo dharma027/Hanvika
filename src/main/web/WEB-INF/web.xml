@@ -10,12 +10,12 @@
     	</taglib>
   	</jsp-config>
 	
-	<display-name>SynergyCodesGen</display-name>
-	<description>SynergyCodesGen</description>
+	<display-name>Hanvika Server Application</display-name>
+	<description>Hanvika Server Application</description>
 	
 	<context-param>
 		<param-name>webAppRootKey</param-name>
-		<param-value>SynergyCodesGen</param-value>
+		<param-value>HanvikaServerApplication</param-value>
 	</context-param>
 	
 	<context-param> 
@@ -47,13 +47,13 @@
 	<!-- ***************************************************************************************** -->
 	
     <servlet> 
-        <servlet-name>SynergyCodesGen</servlet-name> 
+        <servlet-name>HanvikaServer</servlet-name> 
         <servlet-class>org.springframework.web.servlet.DispatcherServlet</servlet-class> 
         <load-on-startup>1</load-on-startup> 
     </servlet> 
 
     <servlet-mapping> 
-        <servlet-name>SynergyCodesGen</servlet-name> 
+        <servlet-name>HanvikaServer</servlet-name> 
         <url-pattern>/</url-pattern>  
     </servlet-mapping> 
      

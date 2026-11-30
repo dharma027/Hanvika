@@ -200,7 +200,7 @@
         .sidebar-link.open-dropdown .chevron-icon { transform: rotate(90deg); }
     </style>
 </head>
-<body>
+<body class="hanvika-admin-page">
     <div class="loader-overlay" id="reportsLoader" style="display: none;">
         <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
             <span class="visually-hidden">Loading...</span>

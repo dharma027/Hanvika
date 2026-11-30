@@ -192,7 +192,7 @@ function renderProductInformationSpecs(dataObj) {
     const uPrice = parseFloat(dataObj.unitPrice || 0).toLocaleString('en-IN', {
         minimumFractionDigits: 3, maximumFractionDigits: 3
     });
-    const mfgBy = dataObj.manufacturerName || "DN Solutions Hyderabad Pvt. Ltd.";
+    const mfgBy = dataObj.manufacturerName || "Hanvika";
     const hazard = dataObj.cautionarySymbol || "DANGER";
     const care = dataObj.customerCareDetails || "8143602769 (dharma.routhu009@gmail.com)";
     const leaflet = dataObj.leafletPath || "";

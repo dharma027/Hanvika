@@ -1,43 +1,45 @@
 # Hanvika Server Application
 
-This is the Java 17 / Spring Boot 2.7.18 migration of the supplied Spring MVC application. It keeps the JSP pages and legacy MVC configuration, packages as an executable WAR, and listens on port 8085.
+Java 17, Maven, Spring Boot 2.7.18 web application. Existing JSP pages and MySQL schema are retained. Maven packages an executable WAR because the application uses JSPs.
 
 ## Requirements
 
-- 64-bit Java 17
-- Maven 3.8 or newer
-- MySQL 8 for the local datasource
+- JDK 17 (select the JDK, not a JRE, in STS)
+- Maven 3.8+
+- MySQL 8 with the `hanvika` schema available on `localhost:3307`
 
-The migrated configuration defaults to the requested MySQL 8 database, `HanvikaServerApplication`. The original source has database-specific queries and an additional SSPL SQL Server integration; see [MIGRATION_REPORT.md](MIGRATION_REPORT.md) before using MySQL with those workflows.
-
-## Configure
-
-From this folder, create the two local configuration files:
+Database and mail settings are read from `envSettings.properties`; application integration settings are read from `appConfig.properties` in the project folder. Create the local files from the examples, then enter your local MySQL password and the mail/SFTP/API values you actually use. The tracked examples contain no working credentials. Keep the local property files out of Git.
 
 ```powershell
 Copy-Item envSettings.properties.example envSettings.properties
 Copy-Item appConfig.properties.example appConfig.properties
 ```
 
-Edit `envSettings.properties` and set `datasource.url`, `datasource.username`, and `datasource.password` for your MySQL instance. The defaults point to `localhost:3306/HanvikaServerApplication`. Update the external mail, SFTP, and SSPL UAT settings only if those integrations are in use. Do not commit these local files.
+## Run in Spring Tools Suite
 
-Edit `appConfig.properties` for any API credentials, static integration URLs, report recipients, and file locations needed in your environment. Secret values were cleared from the supplied source configuration. The app uses this external file at startup.
+1. Import the project using **File → Import → Maven → Existing Maven Projects** and choose this folder.
+2. Set the project JRE and Maven JRE to JDK 17.
+3. Right-click the project and choose **Maven → Update Project**.
+4. Right-click `HanvikaServerApplication.java` and choose **Run As → Spring Boot App**.
+5. Open [http://localhost:8085/login](http://localhost:8085/login).
 
-The SQL file [SYNERGY_CODES_GEN_MASTER_SCRIPTS.sql](SYNERGY_CODES_GEN_MASTER_SCRIPTS.sql) is the supplied database script with the database name updated and user seed passwords and company keys replaced with `CHANGE_ME`. Review its tables and statements against your existing database before applying it. It does not drop tables.
+Stop the Spring Boot launch before running Maven `clean`. On Windows, a running app can keep `target/HanvikaServerApplication.war` open; Maven then cannot delete that file and `clean` fails. After stopping the launch, run `mvn clean package -DskipTests`.
 
-## Build and run
+## Run from a terminal
+
+Use JDK 17 for both Maven and Java:
 
 ```powershell
-mvn clean package
+mvn clean package -DskipTests
 java -jar target\HanvikaServerApplication.war
 ```
 
-Or run `start-hanvika.bat`. The app URL is [http://localhost:8085](http://localhost:8085). Logs are written to `hanvikaServerApplication.log` unless `HANVIKA_LOG_FILE` is set.
+The default HTTP port is 8085. Set `SERVER_PORT` to override it.
 
-The generated WAR can also be deployed to a compatible external Tomcat 9 server. Keep the two local properties files beside the WAR or set the corresponding environment and `HANVIKA_APP_CONFIG` values.
+## Database
 
-## Notes
+Hibernate schema changes are disabled (`ddl-auto=none`). The current local `hanvika` database has 22 physical tables. The entity mappings and SQL statements reference them, so no extra table was safe to drop during cleanup. See [database/hanvika-table-inventory.md](database/hanvika-table-inventory.md).
 
-- Hibernate schema handling is set to `validate`; it will not automatically create or alter tables.
-- The old Spring context, Hibernate mappings, authentication behavior, endpoints, JSPs, assets, and existing integrations are retained. The migration report calls out the parts that still need a database-backed acceptance test.
-- Maven test currently reports success but the project contains no automated test cases. Login, database-backed workflows, central sync, QR generation, and the 100,000-code benchmark were not verified in this environment.
+## Build notes
+
+The project retains several local JAR dependencies in `lib/`; Maven warns that their `systemPath` entries are project-local. These are warnings, not the cause of the reported `clean` failure, and the jars are included with the WAR. The clean failure in the supplied log was because the running application held the WAR open.

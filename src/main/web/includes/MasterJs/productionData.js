@@ -493,8 +493,8 @@ function populateAdvancedProductSpecs(index) {
         minimumFractionDigits: 3,
         maximumFractionDigits: 3
     });
-    const mfgBy = dataObj.manufacturerName || "DN Solutions Hyderabad Pvt. Ltd.";
-    const mktBy = dataObj.marketedBy || "DN Solutions Hyderabad Pvt. Ltd.";
+    const mfgBy = dataObj.manufacturerName || "Hanvika";
+    const mktBy = dataObj.marketedBy || "Hanvika";
     const hazard = dataObj.cautionarySymbol || "DANGER";
     const care = dataObj.customerCareDetails || "8143602769 (dharma.routhu009@gmail.com)";
 //<tr class="border-bottom border-light"><td class="text-muted py-1">Marketed By</td><td class="font-weight-bold py-1 text-wrap">: ${mktBy}</td></tr>

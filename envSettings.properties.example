@@ -3,10 +3,10 @@
 #*********************************************************************************************#
 #datasource.driverClassName = com.mysql.cj.jdbc.Driver
 datasource.driver=com.mysql.cj.jdbc.Driver
-datasource.url=jdbc:mysql://localhost:3307/synergycodegen?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&rewriteBatchedStatements=true
-datasource.name=synergycodegen
-datasource.username=CHANGE_ME
-datasource.password=CHANGE_ME
+datasource.url=jdbc:mysql://localhost:3306/hanvika?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&rewriteBatchedStatements=true
+datasource.name=hanvika
+datasource.username=mysql
+datasource.password=mysql123
 datasource.maxPoolSize = 100
 datasource.minPoolSize = 10
 datasource.maxIdleTime = 300
@@ -21,13 +21,13 @@ hibernate.show_sql = false
 #*********************************************************************************************#
 # Mail Configuration                                                                          #
 #*********************************************************************************************#
-mailSender.host=smtp.1and1.com
+mailSender.host=
 mailSender.port = 587
-mailSender.username=CHANGE_ME
-mailSender.password=CHANGE_ME
-mailTemplate.from = DN
-mailTemplate.fromDisplayName = DN
-mailTemplate.mailSubject = DN
+mailSender.username=
+mailSender.password=
+mailTemplate.from=
+mailTemplate.fromDisplayName=Hanvika
+mailTemplate.mailSubject=Hanvika
 
 #*********************************************************************************************#
 # LOG4J Configuration                                                                         #

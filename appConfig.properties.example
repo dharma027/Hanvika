@@ -49,12 +49,12 @@ ERROR_MESSAGE = Failure
 SUCCESS_CODE = 200
 SUCCESS_MESSAGE = Success
 
-INVALID_SECURITY_KEY_CODE=CHANGE_ME
-INVALID_SECURITY_KEY=CHANGE_ME
+INVALID_SECURITY_KEY_CODE=201
+INVALID_SECURITY_KEY=Invalid Security Key
 
 sftp.remoteHost=
-sftp.username=CHANGE_ME
-sftp.password=CHANGE_ME
+sftp.username=
+sftp.password=
 sftp.port=22
 cortovaSheedsFilePath=/csdsftp/Production_QRCODE/
 
@@ -67,7 +67,7 @@ REPORTS_DOWNLOAD_PATH = http://localhost:9090/SeedCodes/reports/
 REPORTS_UPLOAD_PATH = D:/JAVA_PROJECTS/TRUNK/SeedCodes/out/war/reports/
 REPORT_EMAIL_IDS=
 REPORT_EMAIL_IDS_CCADDRESS=
-REPORT_MAIL_CONTENT2 =  <br/><br/> Regards, <br/><br/> Seeds Production Support Team, <br/>DN.
+REPORT_MAIL_CONTENT2 =  <br/><br/> Regards, <br/><br/> Hanvika Production Support Team.
 
 
 
@@ -77,10 +77,10 @@ EXCEL_UPLOAD_PATH = D:/TEST/2025/UploadExcelFiles/
 
 # SMS API configuration properties
 ACCOUNT_ID = QYa6LAHBsDq6d3bzLN8G
-AUTH_TOKEN=CHANGE_ME
-SENDER_ID = DNTECH
+AUTH_TOKEN=
+SENDER_ID=
 NOTIFY_URL = https://www.domainname.com/notifyurl
-ALLERT_MESSAGE=  is your Login OTP. DON'T SHARE this with anyone. OTP valid for 3 mins. Shakthi Seeds - DN.
+ALLERT_MESSAGE=  is your Login OTP. DON'T SHARE this with anyone. OTP valid for 3 mins. Hanvika.
 SMS_URL =https://restapi.smscountry.com/v0.1/Accounts/QYa6LAHBsDq6d3bzLN8G/SMSes/
 REQUEST_METHOD=POST
 REQUEST_MAPPING=API
@@ -97,8 +97,8 @@ STATIC_EMAIL_ID=dharma.routhu009@gmail.com
 #SMS_URL = https://restapi.smscountry.com/v0.1/Accounts/
 SMTP_HOST=smtp.gmail.com
 SMTP_PORT=587
-SMTP_USERNAME=CHANGE_ME
-SMTP_PASSWORD=CHANGE_ME
+SMTP_USERNAME=
+SMTP_PASSWORD=
 
 ALREADY_RUNNING_CODE=402
 CONNECTION_ERROR_CODE=401
@@ -117,8 +117,8 @@ CONNECTION_ERROR_CODE=401
 # ===============================
 # FILE STORAGE PATHS (DISK PATH)
 # ===============================
-IMAGE_UPLOAD_DIR=D:/TEST/2026/BRANCH/DN_QR_CODE_GEN_001/out/war/includes/images/
-PDF_UPLOAD_DIR=D:/TEST/2026/BRANCH/DN_QR_CODE_GEN_001/out/war/includes/pdf/
+IMAGE_UPLOAD_DIR=D:/hanvika/uploads/images/
+PDF_UPLOAD_DIR=D:/hanvika/uploads/pdf/
 
 # ===============================
 # FILE ACCESS URL (BROWSER PATH)
@@ -161,7 +161,7 @@ VALIDATE_STATIC_URL5=sa1On5lGptBEoRlPaa052025
 STATIC_SERIAL_NUMBER=10000000009
 VALIDATE_PRODUCT_STATIC_WEB_PAGE=validatePrimaryStaticWebPage2
 STATIC_LEAFLET_PATH=http://10.20.0.79:8085/ServerApplication/ProductLeafLetPdfs/1776672964483_leaflet_Imazethapyr_10__SL-Weedsyn_Lft.pdf	    
-UID_BY = DN
+UID_BY = HANVIKA
 
 
 #SERVER_TYPE_FOR_QUERY_EXECUTION=LIVE
@@ -169,16 +169,7 @@ UID_BY = DN
 SERVER_TYPE_FOR_QUERY_EXECUTION=UAT
 SERVER_TYPE = UAT
 #live
-SSPL_LIVE_JDBC_DRIVER=com.mysql.cj.jdbc.Driver
-SSPL_LIVE_DB_URL=jdbc:mysql://localhost:3307/synergycodegen?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&rewriteBatchedStatements=true
-SSPL_LIVE_USER=CHANGE_ME
-SSPL_LIVE_PASS=mysql
 
 #uat			
-SSPL_UAT_JDBC_DRIVER=com.mysql.cj.jdbc.Driver
-SSPL_UAT_DB_URL=jdbc:mysql://localhost:3307/synergycodegen?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&rewriteBatchedStatements=true
-SSPL_UAT_USER=CHANGE_ME
-SSPL_UAT_PASS=mysql
-
 
 

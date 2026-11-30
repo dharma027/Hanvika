@@ -1,5 +1,5 @@
 /**
- * --     companyMaster.js
+ * companyMaster.js
  * End-to-end client-side logic for Company & Plant Master
  * Supports server-side pagination, search debouncing, filtering, sorting, CRUD, view specs, toggle status, and deletion.
  */

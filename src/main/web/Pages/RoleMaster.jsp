@@ -13,7 +13,7 @@
 <head>
     <%@ include file="/common/common.jsp"%>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <title>Role Master - DN Solutions</title>
+    <title>Role Master - Hanvika</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
@@ -122,7 +122,7 @@
         }
     </style>
 </head>
-<body>
+<body class="hanvika-admin-page">
     <div class="dashboard-container">
         <%@ include file="/common/menu.jsp"%>
         
@@ -210,8 +210,8 @@
 
     <!-- ADD / EDIT ROLE MODAL -->
     <div class="modal fade" id="addRoleModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable hanvika-form-dialog">
+            <div class="modal-content border-0 shadow-lg rounded-4 hanvika-modal">
                 <div class="modal-header bg-light">
                     <h5 class="modal-title font-weight-bold" id="modalTitle">Add New Role</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -221,7 +221,7 @@
                         <div id="formErrorAlert" class="alert alert-danger d-none mb-3"></div>
                         <input type="hidden" id="roleId">
 
-                        <div class="row g-3">
+                        <div class="row g-3 hanvika-four-field-grid">
                             <div class="col-12">
                                 <label class="form-label small font-weight-bold">Role Name <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="roleName" required placeholder="e.g. SUPERVISOR or OPERATOR">

@@ -2,11 +2,15 @@ package com.hanvika;
 
 import java.util.Arrays;
 import java.util.Collections;
+import java.nio.file.Files;
+import java.nio.file.Path;
 
 import javax.servlet.DispatcherType;
 
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.boot.web.servlet.ServletRegistrationBean;
+import org.springframework.boot.web.embedded.tomcat.TomcatServletWebServerFactory;
+import org.springframework.boot.web.server.WebServerFactoryCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.Ordered;
@@ -43,6 +47,25 @@ public class WebRuntimeConfiguration implements WebMvcConfigurer {
                         "/resources/**", "/csvFiles/**", "/sspl/**", "/hnvk/**", "/sacpl/**",
                         "/reports/**", "/ProductLeafLetPdfs/**", "/ProductImages/**",
                         "/ProductImage/**", "/hanvika-files/**", "/WEB-INF/jsps/login.jsp");
+    }
+
+    /**
+     * The legacy JSPs live in src/main/web (the Maven WAR web root), rather than
+     * src/main/webapp. When Spring Boot is launched directly from STS, that
+     * folder is not part of target/classes, so InternalResourceViewResolver
+     * forwards to a JSP that the embedded Tomcat cannot find. Use the project
+     * web root for IDE/local launches when it is present; packaged/deployed WARs
+     * continue using their normal web application root.
+     */
+    @Bean
+    WebServerFactoryCustomizer<TomcatServletWebServerFactory> localWebRootCustomizer() {
+        return factory -> {
+            Path webRoot = Path.of(System.getProperty("user.dir"), "src", "main", "web")
+                    .toAbsolutePath().normalize();
+            if (Files.isDirectory(webRoot.resolve("WEB-INF").resolve("jsps"))) {
+                factory.addContextCustomizers(context -> context.setDocBase(webRoot.toString()));
+            }
+        };
     }
 
     @Bean

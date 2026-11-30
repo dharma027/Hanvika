@@ -203,7 +203,7 @@ public class QRScanControllerHNVK {
 				if (uidExistsCount > 0) {
 					LOG.info("UID exists in master but product details not synced yet: " + uidCode);
 					model.addAttribute("genuine", "2"); // Genuine but pending verification/sync
-					model.addAttribute("message", appConfig.getProperty("GENUINE_PENDING_MESSAGE", "This is a Genuine DN Product - Full Verification in Progress"));
+					model.addAttribute("message", appConfig.getProperty("GENUINE_PENDING_MESSAGE", "Hanvika product verification is in progress"));
 					if (parts.length == 1) {
 					    return new ModelAndView(appConfig.getProperty("VALIDATE_PRODUCT_WEB_PAGE"));
 					}

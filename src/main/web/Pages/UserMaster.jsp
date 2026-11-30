@@ -122,7 +122,7 @@
         }
     </style>
 </head>
-<body>
+<body class="hanvika-admin-page">
     <div class="dashboard-container">
         <%@ include file="/common/menu.jsp"%>
         
@@ -212,8 +212,8 @@
 
     <!-- ADD / EDIT USER MODAL -->
     <div class="modal fade" id="addUserModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable hanvika-form-dialog">
+            <div class="modal-content border-0 shadow-lg rounded-4 hanvika-modal">
                 <div class="modal-header bg-light">
                     <h5 class="modal-title font-weight-bold" id="modalTitle">Add New User</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -223,7 +223,7 @@
                         <div id="formErrorAlert" class="alert alert-danger d-none mb-3"></div>
                         <input type="hidden" id="userId">
 
-                        <div class="row g-3">
+                        <div class="row g-3 hanvika-four-field-grid">
                             <div class="col-md-6">
                                 <label class="form-label small font-weight-bold">Username / Employee ID <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="empId" required placeholder="e.g. jdoe or 10452">
@@ -266,7 +266,7 @@
     <!-- RESET PASSWORD MODAL -->
     <div class="modal fade" id="resetPasswordModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-content border-0 shadow-lg rounded-4 hanvika-modal">
                 <div class="modal-header bg-light">
                     <h5 class="modal-title font-weight-bold"><i class="fa-solid fa-key me-2 text-primary"></i>Reset User Password</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>

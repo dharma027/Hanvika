@@ -709,7 +709,7 @@ public class DashboardService {
 	    // 1. Title Banner Row (Row 0)
 	    Row titleRow = sheet.createRow(0);
 	    ExcelUtils.mergeCells(workbook, sheet, titleRow, 0, "A1:H1",  
-	            "DN Solutions Hyderabad Pvt Ltd - Product Wise Printed QR Codes", true);
+	            "Hanvika - Product Wise Printed QR Codes", true);
 
 	    // 2. Sub-Header / Date Range Row (Row 1)
 	    Row dateRow = sheet.createRow(1);
@@ -940,7 +940,7 @@ public class DashboardService {
 	    // 1. Title Banner Row
 	    Row titleRow = sheet.createRow(0);
 	    ExcelUtils.mergeCells(workbook, sheet, titleRow, 0, "A1:H1",  
-	            "DN Solutions Hyderabad Pvt Ltd - Product Wise Printed QR Codes (" + (targetMonthRow != null ? targetMonthRow : "") + ")", true);
+	            "Hanvika - Product Wise Printed QR Codes (" + (targetMonthRow != null ? targetMonthRow : "") + ")", true);
 
 	    // 2. Sub-Header / Date Range Row
 	    Row dateRow = sheet.createRow(1);
@@ -1225,7 +1225,7 @@ public class DashboardService {
 //
 //	    // Write output stream back to client browser
 //	    response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-//	    response.setHeader("Content-Disposition", "attachment; filename=Synergy_Production_MultiSheet_Export.xlsx");
+//	    response.setHeader("Content-Disposition", "attachment; filename=Hanvika_Production_MultiSheet_Export.xlsx");
 //	    
 //	    workbook.write(response.getOutputStream());
 //	    workbook.dispose();
@@ -1293,7 +1293,7 @@ public class DashboardService {
 //	    // Title & Headers spanning updated columns count
 //	    Row titleRow = sheet.createRow(0);
 //	    ExcelUtils.mergeCells(workbook, sheet, titleRow, 0, "A1:AB1", 
-//	            "DN Solutions Hyderabad Pvt Ltd - Comprehensive Production Data Export", true);
+//	            "Hanvika - Comprehensive Production Data Export", true);
 //
 //	    Row dateRow = sheet.createRow(1);
 //	    ExcelUtils.mergeCells(workbook, sheet, dateRow, 0, "A2:AB2", dateRange, true);
@@ -1372,7 +1372,7 @@ public class DashboardService {
 //	    }
 //
 //	    response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
-//	    response.setHeader("Content-Disposition", "attachment; filename=Synergy_Production_Complete_Data_Export.xlsx");
+//	    response.setHeader("Content-Disposition", "attachment; filename=Hanvika_Production_Complete_Data_Export.xlsx");
 //	    
 //	    workbook.write(response.getOutputStream());
 //	    workbook.dispose();

@@ -191,7 +191,7 @@
         .dashboard-container { flex-direction: column !important; }
     }
 </style>
-<body id="page-top">
+<body id="page-top" class="hanvika-admin-page">
     <div class="ajax-loader2" id="formSubmitLoader">
         <div class="spinner-border text-primary" style="width: 3.5rem; height: 3.5rem;" role="status">
             <span class="visually-hidden">Generating Secondary Codes...</span>

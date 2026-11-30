@@ -1,0 +1,366 @@
+/* Shared Hanvika admin theme for the product, company, user and role masters. */
+:root {
+    --hanvika-green: #2f713e;
+    --hanvika-green-dark: #205532;
+    --hanvika-green-soft: #edf6e9;
+    --hanvika-red: #c9363e;
+    --hanvika-ink: #203329;
+    --hanvika-muted: #58695d;
+    --hanvika-border: #d8e4d8;
+}
+
+.hanvika-admin-page {
+    color: var(--hanvika-ink);
+}
+
+.hanvika-admin-page .main-content {
+    min-width: 0;
+}
+
+.hanvika-admin-page .breadcrumb {
+    padding: .55rem .85rem;
+    margin-bottom: .85rem;
+    border: 1px solid #e1ecdc;
+    border-radius: .7rem;
+    background: linear-gradient(100deg, #f1f8ed, #fff 78%);
+    color: #3f5846;
+}
+
+.hanvika-admin-page .breadcrumb-item,
+.hanvika-admin-page .breadcrumb-item.active {
+    color: #3e5745;
+    font-weight: 600;
+}
+
+.hanvika-admin-page .breadcrumb-item a {
+    color: var(--hanvika-green-dark);
+}
+
+.hanvika-admin-page .main-content h1,
+.hanvika-admin-page .main-content h2,
+.hanvika-admin-page .main-content h3,
+.hanvika-admin-page .main-content h4,
+.hanvika-admin-page .main-content h5 {
+    color: var(--hanvika-ink);
+}
+
+.hanvika-admin-page .main-content .text-primary {
+    color: var(--hanvika-green-dark) !important;
+}
+
+.hanvika-admin-page .form-label {
+    color: #30483a;
+    font-weight: 700;
+}
+
+.hanvika-admin-page .form-control,
+.hanvika-admin-page .form-select {
+    border-color: #cbdacb;
+    color: #24372b;
+}
+
+.hanvika-admin-page .form-control::placeholder {
+    color: #758379;
+    opacity: 1;
+}
+
+.hanvika-admin-page .form-control:focus,
+.hanvika-admin-page .form-select:focus {
+    border-color: #5a945e;
+    box-shadow: 0 0 0 .2rem rgba(47, 113, 62, .14);
+}
+
+.hanvika-admin-page form .row.g-3 {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem !important;
+    margin: 0 !important;
+}
+
+.hanvika-admin-page form .row.g-3 > [class*="col-"] {
+    width: auto !important;
+    max-width: none !important;
+    flex: initial !important;
+    min-width: 0;
+    padding: 0 !important;
+}
+
+.hanvika-admin-page form .row.g-3 > .col-12 {
+    grid-column: span 2;
+}
+
+.hanvika-admin-page .modal-dialog.hanvika-form-dialog {
+    width: calc(100vw - 2rem);
+    max-width: 1120px;
+    margin: 1rem auto;
+}
+
+.hanvika-admin-page .modal-dialog.hanvika-product-dialog {
+    max-width: 1200px;
+    height: min(82dvh, 780px);
+}
+
+.hanvika-admin-page .hanvika-product-dialog .modal-content {
+    display: flex;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+}
+
+.hanvika-admin-page .hanvika-product-dialog form {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.hanvika-admin-page .hanvika-product-dialog .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+}
+
+.hanvika-admin-page .hanvika-product-dialog .modal-footer {
+    flex: 0 0 auto;
+}
+
+.hanvika-admin-page .hanvika-modal .modal-content {
+    overflow: hidden;
+    border: 1px solid #dce8d9 !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 24px 70px rgba(24, 61, 35, .22) !important;
+}
+
+.hanvika-admin-page .hanvika-modal .modal-header {
+    padding: 1rem 1.35rem;
+    border-bottom: 1px solid #e4ece1;
+    background: linear-gradient(100deg, #eef7e9, #fff 85%) !important;
+}
+
+.hanvika-admin-page .hanvika-modal .modal-title {
+    color: var(--hanvika-green-dark);
+    font-size: 1.08rem;
+    font-weight: 800;
+}
+
+.hanvika-admin-page .hanvika-modal .modal-body {
+    padding: 1.25rem 1.4rem !important;
+    color: var(--hanvika-ink);
+}
+
+.hanvika-admin-page .hanvika-modal .modal-footer {
+    padding: .9rem 1.4rem;
+    border-top: 1px solid #e4ece1;
+    background: #f8fbf6 !important;
+}
+
+.hanvika-admin-page .hanvika-modal .form-label {
+    display: block;
+    margin-bottom: .38rem;
+    color: #30483a;
+    font-size: .78rem;
+    font-weight: 700;
+    line-height: 1.35;
+}
+
+.hanvika-admin-page .hanvika-modal .form-control,
+.hanvika-admin-page .hanvika-modal .form-select {
+    min-width: 0;
+    min-height: 42px;
+    border: 1px solid #cbdacb;
+    border-radius: .55rem;
+    background-color: #fff;
+    color: #24372b;
+    font-size: .88rem;
+    box-shadow: none;
+}
+
+.hanvika-admin-page .hanvika-modal textarea.form-control {
+    min-height: 88px;
+    resize: vertical;
+}
+
+.hanvika-admin-page .hanvika-modal .form-control::placeholder {
+    color: #758379;
+    opacity: 1;
+}
+
+.hanvika-admin-page .hanvika-modal .form-control:focus,
+.hanvika-admin-page .hanvika-modal .form-select:focus {
+    border-color: #5a945e;
+    box-shadow: 0 0 0 .2rem rgba(47, 113, 62, .14);
+}
+
+.hanvika-admin-page .hanvika-modal .form-text,
+.hanvika-admin-page .hanvika-modal .text-muted {
+    color: #5d6d61 !important;
+}
+
+.hanvika-admin-page .hanvika-modal .btn-primary,
+.hanvika-admin-page .btn-add-primary {
+    border-color: var(--hanvika-green-dark);
+    background: linear-gradient(135deg, #43864b, #205532);
+    color: #fff;
+    font-weight: 700;
+}
+
+.hanvika-admin-page .hanvika-modal .btn-primary:hover,
+.hanvika-admin-page .btn-add-primary:hover {
+    border-color: #174326;
+    background: linear-gradient(135deg, #34753f, #174326);
+}
+
+.hanvika-admin-page .hanvika-modal .btn-warning {
+    border-color: #b92935;
+    background: var(--hanvika-red);
+    color: #fff;
+}
+
+.hanvika-admin-page .hanvika-four-field-grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem !important;
+    margin: 0 !important;
+}
+
+.hanvika-admin-page .hanvika-four-field-grid > [class*="col-"] {
+    width: auto !important;
+    max-width: none !important;
+    flex: initial !important;
+    min-width: 0;
+    padding: 0 !important;
+}
+
+.hanvika-admin-page .hanvika-four-field-grid > .col-12 {
+    grid-column: span 2;
+}
+
+.hanvika-admin-page #productForm .hanvika-four-field-grid > .col-12 {
+    grid-column: span 2;
+}
+
+.hanvika-admin-page #productForm .hanvika-four-field-grid > .col-md-4 {
+    grid-column: span 1;
+}
+
+.hanvika-admin-page #resetPasswordForm .modal-body {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.hanvika-admin-page #resetPasswordForm .modal-body > .alert,
+.hanvika-admin-page #resetPasswordForm .modal-body > p {
+    grid-column: 1 / -1;
+    margin: 0;
+}
+
+.hanvika-admin-page #resetPasswordForm .modal-body > .mb-3 {
+    margin: 0 !important;
+}
+
+@media (max-width: 1100px) {
+    .hanvika-admin-page .hanvika-four-field-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hanvika-admin-page #resetPasswordForm .modal-body {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .hanvika-admin-page .modal-dialog.hanvika-product-dialog {
+        max-width: 960px;
+        height: min(88dvh, 780px);
+    }
+    .hanvika-admin-page form .row.g-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .hanvika-admin-page .dashboard-container {
+        display: block !important;
+        width: 100% !important;
+        min-height: 100dvh;
+        overflow: visible !important;
+    }
+    .hanvika-admin-page .sidebar-wrapper {
+        width: 100%;
+        min-width: 0;
+        height: auto;
+        min-height: 0;
+    }
+    .hanvika-admin-page .sidebar-brand {
+        height: 62px;
+        padding: 0 1rem;
+    }
+    .hanvika-admin-page .sidebar-brand img {
+        max-width: 175px;
+        max-height: 48px;
+    }
+    .hanvika-admin-page .sidebar-nav-container {
+        padding: .35rem .5rem;
+        overflow-x: auto;
+    }
+    .hanvika-admin-page .sidebar-menu {
+        display: flex;
+        width: max-content;
+        min-width: 100%;
+        gap: .25rem;
+    }
+    .hanvika-admin-page .sidebar-link,
+    .hanvika-admin-page .sidebar-submenu-link {
+        margin: 0;
+        padding: .65rem .75rem;
+        white-space: nowrap;
+    }
+    .hanvika-admin-page .main-wrapper {
+        width: 100%;
+        height: auto;
+        min-height: calc(100dvh - 100px);
+        overflow: visible;
+    }
+    .hanvika-admin-page .custom-topbar {
+        height: 58px;
+        padding: 0 .85rem;
+    }
+    .hanvika-admin-page .topbar-title-area h5 {
+        font-size: .95rem;
+    }
+    .hanvika-admin-page .main-content {
+        padding: 1rem !important;
+    }
+    .hanvika-admin-page .hanvika-four-field-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .hanvika-admin-page .hanvika-four-field-grid > [class*="col-"] {
+        grid-column: 1 / -1 !important;
+    }
+    .hanvika-admin-page #resetPasswordForm .modal-body {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .hanvika-admin-page form .row.g-3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .hanvika-admin-page form .row.g-3 > [class*="col-"] {
+        grid-column: 1 / -1 !important;
+    }
+    .hanvika-admin-page #resetPasswordForm .modal-body > .mb-3 {
+        grid-column: 1 / -1;
+    }
+    .hanvika-admin-page .modal-dialog.hanvika-form-dialog {
+        width: calc(100vw - 1rem);
+        margin: .5rem auto;
+    }
+    .hanvika-admin-page .modal-dialog.hanvika-product-dialog {
+        height: 88dvh;
+    }
+    .hanvika-admin-page .hanvika-modal .modal-body {
+        padding: 1rem !important;
+    }
+    .hanvika-admin-page .hanvika-modal .modal-footer {
+        padding: .75rem 1rem;
+    }
+}

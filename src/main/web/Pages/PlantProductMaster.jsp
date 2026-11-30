@@ -13,7 +13,7 @@
 <head>
     <%@ include file="/common/common.jsp"%>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <title>Plant Product Master - DN Solutions</title>
+    <title>Plant Product Master - Hanvika</title>
     
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
@@ -122,7 +122,7 @@
         }
     </style>
 </head>
-<body>
+<body class="hanvika-admin-page">
     <div class="dashboard-container">
         <%@ include file="/common/menu.jsp"%>
         
@@ -213,8 +213,8 @@
 
     <!-- ADD / EDIT MODAL -->
     <div class="modal fade" id="addPlantProductModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
-        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
-            <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable hanvika-form-dialog">
+            <div class="modal-content border-0 shadow-lg rounded-4 hanvika-modal">
                 <div class="modal-header bg-light">
                     <h5 class="modal-title font-weight-bold" id="modalTitle">Add Plant Product</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -224,7 +224,7 @@
                         <div id="formErrorAlert" class="alert alert-danger d-none mb-3"></div>
                         <input type="hidden" id="productId">
 
-                        <div class="row g-3">
+                        <div class="row g-3 hanvika-four-field-grid">
                             <div class="col-md-6">
                                 <label class="form-label small font-weight-bold">Product Code <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="productCode" required placeholder="e.g. PP001">
@@ -278,7 +278,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label small font-weight-bold">Company Name</label>
-                                <input type="text" class="form-control" id="companyName" placeholder="DN Enterprises">
+                                <input type="text" class="form-control" id="companyName" placeholder="Company name">
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label small font-weight-bold">Manufacturer Name</label>
@@ -302,7 +302,7 @@
     <!-- VIEW DETAILS MODAL -->
     <div class="modal fade" id="viewDetailsModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-content border-0 shadow-lg rounded-4 hanvika-modal">
                 <div class="modal-header bg-light">
                     <h5 class="modal-title font-weight-bold"><i class="fa-solid fa-eye me-2 text-primary"></i>Plant Product Details</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>

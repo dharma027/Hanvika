@@ -10,7 +10,7 @@
         // Removed duplicate contextPath declaration to eliminate compilation exceptions
         String message = request.getAttribute("message") != null ? (String) request.getAttribute("message") : "";
     %>
-    <link rel="icon" type="image/png" href="<%=request.getContextPath() %>/includes/images/DN.png">
+    <link rel="icon" type="image/png" href="<%=request.getContextPath() %>/includes/images/HanvikaLogo.png">
     
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">

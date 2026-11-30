@@ -14,7 +14,7 @@ var refresh			=	'<%=request.getParameter("r")%>';
 var FC_PWD_FLAG = 0;
 </script>
 </head>
-<body id="page-top">
+<body id="page-top" class="hanvika-admin-page">
 	<%@ include file="/common/topbar.jsp"%>
 	<div class="container-fluid">
 	<%@ include file="/common/menu.jsp"%>

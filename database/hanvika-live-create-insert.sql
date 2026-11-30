@@ -1,0 +1,70 @@
+﻿-- Clone source schema and all rows into an empty Hanvika database.
+CREATE DATABASE IF NOT EXISTS hanvika;
+SET FOREIGN_KEY_CHECKS=0;
+CREATE TABLE hanvika.aggregation_request_response_log LIKE synergycodegen.aggregation_request_response_log;
+INSERT INTO hanvika.aggregation_request_response_log SELECT * FROM synergycodegen.aggregation_request_response_log;
+
+CREATE TABLE hanvika.central_db_company_details LIKE synergycodegen.central_db_company_details;
+INSERT INTO hanvika.central_db_company_details SELECT * FROM synergycodegen.central_db_company_details;
+
+CREATE TABLE hanvika.central_db_primary_production_data LIKE synergycodegen.central_db_primary_production_data;
+INSERT INTO hanvika.central_db_primary_production_data SELECT * FROM synergycodegen.central_db_primary_production_data;
+
+CREATE TABLE hanvika.central_db_primary_secondary_mapping_production_data LIKE synergycodegen.central_db_primary_secondary_mapping_production_data;
+INSERT INTO hanvika.central_db_primary_secondary_mapping_production_data SELECT * FROM synergycodegen.central_db_primary_secondary_mapping_production_data;
+
+CREATE TABLE hanvika.central_db_primary_unique_code_lots LIKE synergycodegen.central_db_primary_unique_code_lots;
+INSERT INTO hanvika.central_db_primary_unique_code_lots SELECT * FROM synergycodegen.central_db_primary_unique_code_lots;
+
+CREATE TABLE hanvika.central_db_primary_unique_code_master LIKE synergycodegen.central_db_primary_unique_code_master;
+INSERT INTO hanvika.central_db_primary_unique_code_master SELECT * FROM synergycodegen.central_db_primary_unique_code_master;
+
+CREATE TABLE hanvika.central_db_product_master LIKE synergycodegen.central_db_product_master;
+INSERT INTO hanvika.central_db_product_master SELECT * FROM synergycodegen.central_db_product_master;
+
+CREATE TABLE hanvika.central_db_production_data LIKE synergycodegen.central_db_production_data;
+INSERT INTO hanvika.central_db_production_data SELECT * FROM synergycodegen.central_db_production_data;
+
+CREATE TABLE hanvika.central_db_secondary_production_data LIKE synergycodegen.central_db_secondary_production_data;
+INSERT INTO hanvika.central_db_secondary_production_data SELECT * FROM synergycodegen.central_db_secondary_production_data;
+
+CREATE TABLE hanvika.central_db_secondary_unique_code_lots LIKE synergycodegen.central_db_secondary_unique_code_lots;
+INSERT INTO hanvika.central_db_secondary_unique_code_lots SELECT * FROM synergycodegen.central_db_secondary_unique_code_lots;
+
+CREATE TABLE hanvika.central_db_secondary_unique_code_master LIKE synergycodegen.central_db_secondary_unique_code_master;
+INSERT INTO hanvika.central_db_secondary_unique_code_master SELECT * FROM synergycodegen.central_db_secondary_unique_code_master;
+
+CREATE TABLE hanvika.central_db_state_master LIKE synergycodegen.central_db_state_master;
+INSERT INTO hanvika.central_db_state_master SELECT * FROM synergycodegen.central_db_state_master;
+
+CREATE TABLE hanvika.central_db_unique_code_master LIKE synergycodegen.central_db_unique_code_master;
+INSERT INTO hanvika.central_db_unique_code_master SELECT * FROM synergycodegen.central_db_unique_code_master;
+
+CREATE TABLE hanvika.central_db_url_access_user LIKE synergycodegen.central_db_url_access_user;
+INSERT INTO hanvika.central_db_url_access_user SELECT * FROM synergycodegen.central_db_url_access_user;
+
+CREATE TABLE hanvika.hibernate_sequence LIKE synergycodegen.hibernate_sequence;
+INSERT INTO hanvika.hibernate_sequence SELECT * FROM synergycodegen.hibernate_sequence;
+
+CREATE TABLE hanvika.primary_secondary_aggregation_data LIKE synergycodegen.primary_secondary_aggregation_data;
+INSERT INTO hanvika.primary_secondary_aggregation_data SELECT * FROM synergycodegen.primary_secondary_aggregation_data;
+
+CREATE TABLE hanvika.product_master LIKE synergycodegen.product_master;
+INSERT INTO hanvika.product_master SELECT * FROM synergycodegen.product_master;
+
+CREATE TABLE hanvika.random_number_master LIKE synergycodegen.random_number_master;
+INSERT INTO hanvika.random_number_master SELECT * FROM synergycodegen.random_number_master;
+
+CREATE TABLE hanvika.request_response_log LIKE synergycodegen.request_response_log;
+INSERT INTO hanvika.request_response_log SELECT * FROM synergycodegen.request_response_log;
+
+CREATE TABLE hanvika.static_product_master LIKE synergycodegen.static_product_master;
+INSERT INTO hanvika.static_product_master SELECT * FROM synergycodegen.static_product_master;
+
+CREATE TABLE hanvika.user_master LIKE synergycodegen.user_master;
+INSERT INTO hanvika.user_master SELECT * FROM synergycodegen.user_master;
+
+CREATE TABLE hanvika.user_type_master LIKE synergycodegen.user_type_master;
+INSERT INTO hanvika.user_type_master SELECT * FROM synergycodegen.user_type_master;
+
+SET FOREIGN_KEY_CHECKS=1;

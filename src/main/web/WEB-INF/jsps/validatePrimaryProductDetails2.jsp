@@ -24,9 +24,9 @@
 	href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700"
 	rel="stylesheet">
 <link rel="icon" type="image/png"
-	href="<%=request.getContextPath()%>/includes/images/DN.png">
+	href="<%=request.getContextPath()%>/includes/images/HanvikaLogo.png">
 <style type="text/css">
-img[src*="DN.png"]{display:none!important} body{background:linear-gradient(135deg,#eff7e9,#f6f8ee 55%,#e8f2df)!important;color:#35483a}.box2{border-color:#9fc992!important;box-shadow:0 18px 48px rgba(49,100,60,.14)!important;border-radius:20px!important}.pdf-heading{color:#427b43!important}.hanvika-wordmark{display:flex;justify-content:flex-start;margin:8px 0 2px}.hanvika-wordmark img{display:block;width:190px;max-width:65%;height:auto;object-fit:contain}.table th{background:#f2f8ed;color:#355b3b}
+body{background:linear-gradient(135deg,#eff7e9,#f6f8ee 55%,#e8f2df)!important;color:#35483a}.box2{border-color:#9fc992!important;box-shadow:0 18px 48px rgba(49,100,60,.14)!important;border-radius:20px!important}.pdf-heading{color:#427b43!important}.hanvika-wordmark{display:flex;justify-content:flex-start;margin:8px 0 2px}.hanvika-wordmark img{display:block;width:190px;max-width:65%;height:auto;object-fit:contain}.table th{background:#f2f8ed;color:#355b3b}
 @import url('https://fonts.googleapis.com/css?family=Open+Sans');
 
 * {
@@ -332,7 +332,7 @@ tbody {
 		<%-- <div id="main" class="main-container logged-in" style="display: none;">
 			<div class="box">
 				<h2>
-					<img src="<%=contextPath%>/includes/images/DN.png"
+					<img src="<%=contextPath%>/includes/images/HanvikaLogo.png"
 						class="img-fluid logo" id="logoImageHome">
 				</h2>
 				<div class="input-box">
@@ -357,7 +357,7 @@ tbody {
 					<strong>Product authenticity • Verified by Hanvika</strong>
 				</h6>
 				<h2>
-					<img src="<%=contextPath%>/includes/images/DN.png"
+					<img src="<%=contextPath%>/includes/images/HanvikaLogo.png"
 						class="img-fluid productLogo" id="logoImage">
 				</h2>
 				<c:choose>
@@ -705,7 +705,7 @@ tbody {
 		<!-- PDF Viewer -->
 		<div id="pdf-page" style="display: none;">
 			<div class="pdf-container">
-				<img src="<%=contextPath%>/includes/images/DN.png"
+				<img src="<%=contextPath%>/includes/images/HanvikaLogo.png"
 					class="pdf-logo">
 				<h4 class="text-center pdf-heading">Product Information
 					Document</h4>
@@ -722,11 +722,11 @@ tbody {
 			<div class="modal-dialog modal-dialog-centered">
 				<div class="modal-content">
 					<div class="modal-body">
-						<img src="<%=contextPath%>/includes/images/DN.png"
+						<img src="<%=contextPath%>/includes/images/HanvikaLogo.png"
 							class="img-fluid logo" id="logoImageHome1">
 						<p class="mt-4 text-justify" id="scanCountText">This Hanvika
 							product has been verified repeatedly. Please contact Hanvika customer care
-							Care for Re-Verification on 1800 1003 0000</p>
+							Care for Re-Verification on </p>
 					</div>
 					<div class="modal-footer">
 						<button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>

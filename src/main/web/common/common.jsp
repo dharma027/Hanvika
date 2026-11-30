@@ -34,6 +34,7 @@
 <link rel="stylesheet" href="<%=globalContextPath%>/includes/css/bootstrap.min.css">
 <link rel="stylesheet" href="<%=globalContextPath%>/includes/fonts/style.css">
 <link rel="stylesheet" href="<%=globalContextPath%>/includes/css/main.css"> 
+<link rel="stylesheet" href="<%=globalContextPath%>/includes/css/hanvika-admin.css">
 
 <!-- Datepicker Component Assets -->
 <link rel="stylesheet" href="<%=globalContextPath%>/includes/vendor/datepicker/css/classic.css" />

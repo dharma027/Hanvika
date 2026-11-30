@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <title>DN SOLUTIONS</title>
+    <title>Hanvika</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Type" content="charset=UTF-8" />
@@ -22,7 +22,7 @@
 	<script src="<%=contextPath %>/includes/js/bootstrap.bundle.min.js"></script>
 	<script src="<%=contextPath %>/includes/customJs/location.js"></script>
     <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700" rel="stylesheet">
-    <link rel="icon" type="image/png" href="<%=request.getContextPath()%>/includes/images/DN.png">
+    <link rel="icon" type="image/png" href="<%=request.getContextPath()%>/includes/images/HanvikaLogo.png">
     <style type="text/css">
     
     		@import url('https://fonts.googleapis.com/css?family=Open+Sans');
@@ -354,7 +354,7 @@
 		  </div>
         <div id="main" class="main-container logged-in" style="display:none;">
             <div class="box">
-                <h2><img src="./includes/images/DN.png" class="img-fluid logo" id="logoImageHome"></h2>
+                <h2><img src="./includes/images/HanvikaLogo.png" class="img-fluid logo" id="logoImageHome"></h2>
                 <div class="input-box">
                     <input type="text" id="uname" name="uname" required="" autocomplete="off" maxlength="40">
                     <label>Name</label>
@@ -372,9 +372,9 @@
         <div id="product-details" style="display:none;">
             <div class="box2 pt-2 mt-4">
             	<h6 class="text-center pt-2" style="margin-top: revert;"><strong>AN ISO 9001-2015 CERTIFIED COMPANY</strong></h6>
-                <h2><img src="./includes/images/DN.png"  class="img-fluid productLogo" id="logoImage"></h2>
+                <h2><img src="./includes/images/HanvikaLogo.png"  class="img-fluid productLogo" id="logoImage"></h2>
                 <h5 style="color: green;" class="text-center pt-4 headingText" id="displayTextTop"></h5>
-                <h4 style="color: green;" class="text-center pt-4 headingText" id="displayText">This is a Genuine DN Product.</h4>
+                <h4 style="color: green;" class="text-center pt-4 headingText" id="displayText">This is a genuine Hanvika product.</h4>
                 <input type="hidden" name="geniuneOrNot" id="geniuneOrNot" value=${genuine}>
                 <input type="hidden" name="productNameHidden" id="productNameHidden" value=${productName}>
                 <input type="hidden" name="manufactureFor" id="manufactureFor" value=${manufactureFor}>
@@ -459,7 +459,7 @@
 							</tr>
 							<tr>
 								<th>Manufactured By</th>
-								<td>DN Solutions Hyderabad Pvt. Ltd.</td>
+								<td>Hanvika</td>
 							</tr>
 							<tr>
 								<th>Registration No</th>
@@ -468,7 +468,7 @@
 							<tr>
 								<th>Marketed By</th>
 								<td><img src="<%=contextPath %>/includes/images/product.png" alt="Caution Symbol"
-																	style="height: 120px;"><br>DN Solutions Hyderabad Pvt. Ltd.</td>
+																	style="height: 120px;"><br>Hanvika</td>
 							</tr>
 							<tr>
 								<th>Cautionary Symbol as per toxicity</th>
@@ -480,7 +480,7 @@
 							</tr>
 							<tr>
 								<th>Customer Care Details</th>
-								<td>Phone: +91-7997777001 | Email: info@dntech.in</td>
+								<td>Contact the product manufacturer for support.</td>
 							</tr>
 							<tr>
 								<th>Antidote Statement</th>
@@ -507,7 +507,7 @@
 		    <div class="pdf-container">
 		        
 		        <!-- Logo Top Left -->
-		        <img src="./includes/images/DN.png" class="pdf-logo">
+		        <img src="./includes/images/HanvikaLogo.png" class="pdf-logo">
 		
 		        <!-- Heading -->
 		        <h4 class="text-center pdf-heading">
@@ -533,8 +533,8 @@
 		      <!-- Modal content-->
 		      <div class="modal-content"> 
 		        <div class="modal-body">
-		           <img src="./includes/images/DN.png" class="img-fluid logo" id="logoImageHome1">
-		          <p class="mt-4 text-justify" id="scanCountText">This DN Label has been Verified many times. Please call DN Customer Care for Re-Verification on 1800 1003 0000</p>
+		           <img src="./includes/images/HanvikaLogo.png" class="img-fluid logo" id="logoImageHome1">
+		          <p class="mt-4 text-justify" id="scanCountText">This label has already been verified multiple times. Contact the product manufacturer for support.</p>
 		        </div>
 		        <div class="modal-footer">
 		          <button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>
@@ -609,7 +609,7 @@ $('body').on('click', '.farmerdetails', function(e) {
             } 
             else if (geniueornot === '0') {
                // $("#messageContentModal").modal('show');
-//                 $("#scanCountText").text('This is not a Genuine DN Product. Please call Customer Care Immediately to Report on: 1800 660 9988');
+
 //             	$("#pdf-page").fadeIn();
             	$("#product-details").show();
 				
@@ -703,7 +703,7 @@ $('body').on('click', '.farmerdetails', function(e) {
         		$("#displayText").text('This is a Genuine Product.');
             	}
         	else{
-        		$("#displayText").text('This is a Genuine DN Product.');
+        		$("#displayText").text('This is a genuine Hanvika product.');
             }
         	
         	$(".valid-img").show();

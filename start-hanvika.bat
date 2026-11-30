@@ -37,7 +37,7 @@ if not exist "target\HanvikaServerApplication.war" (
 echo ======================================================================
 echo Starting Hanvika Server Application on port 8085 (Apache Tomcat 9)...
 echo Java runtime: %JAVA%
-echo Database: localhost:3307/synergycodegen (MySQL 8)
+echo Database: localhost:3307/hanvika (MySQL 8)
 echo Login URL: http://localhost:8085/login
 echo Log File: C:\logs\hanvika-console.log
 echo ======================================================================

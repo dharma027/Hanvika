@@ -183,7 +183,7 @@
         .dashboard-container { flex-direction: column !important; }
     }
 </style>
-<body id="page-top">
+<body id="page-top" class="hanvika-admin-page">
     <div class="loader-overlay" id="formSubmitLoader" style="display: none;">
         <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
             <span class="visually-hidden">Processing Request...</span>

@@ -4,10 +4,10 @@ import java.math.BigInteger;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
+import javax.sql.DataSource;
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
 import org.hibernate.SQLQuery;
@@ -25,7 +25,6 @@ import com.hanvika.dto.DropDownDTO;
 import com.hanvika.dto.PrintDataDetailsSyncDTO;
 import com.hanvika.dto.SeedReportDTO;
 import com.hanvika.hibernate.common.HibernateDao;
-import com.hanvika.utils.DBUtil;
 
 @Repository
 public class SQLQueryManager {
@@ -36,6 +35,8 @@ public class SQLQueryManager {
 	protected HibernateDao hibernateDao;
 	@Autowired
 	private Properties appConfig;
+	@Autowired
+	private DataSource dataSource;
 
 	@SuppressWarnings("unchecked")
 	public List<String> getNamesByIds(String tableName, String ids) {
@@ -388,23 +389,15 @@ public class SQLQueryManager {
 	}
 
 	public String insertQRCodeScanData(String sql) {
-		Connection connection = null;
-		try {
-			if ("LIVE".equalsIgnoreCase(appConfig.getProperty("SERVER_TYPE_FOR_QUERY_EXECUTION"))) {
-				connection = DBUtil.getOISDBConnectionProd_CPUser();
-			} else {
-				connection = DBUtil.getOISDBConnectionUAT();
-			}
-
+		try (Connection connection = dataSource.getConnection();
+				PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
 			LOG.info("insertQRCodeScanData_Query====> " + sql);
-			PreparedStatement preparedStatement = connection.prepareStatement(sql);
 			preparedStatement.executeUpdate();
 			return "Success";
 		} catch (Exception e) {
 			LOG.info("insertQRCodeScanData ==> " + e.getStackTrace(), e);
 			return "Failure";
 		}
-
 	}
 
 //	public long getRecordCountByRandomNumber_old(String randomNumber) {
@@ -413,111 +406,28 @@ public class SQLQueryManager {
 //	}
 
 	public long getRecordCountByRandomNumber(String randomNumber) {
-		long cnt = 0l;
-		Connection connection = null;
-		try {
-			if ("LIVE".equalsIgnoreCase(appConfig.getProperty("SERVER_TYPE_FOR_QUERY_EXECUTION"))) {
-				connection = DBUtil.getOISDBConnectionProd_CPUser();
-			} else {
-				connection = DBUtil.getOISDBConnectionUAT();
-			}
-			String sql = "select count(*) from RANDOM_NUMBER_MASTER where RANDOM_NUMBER='" + randomNumber + "' ";
-			PreparedStatement preparedStatement = connection.prepareStatement(sql);
-			ResultSet resultSet = preparedStatement.executeQuery();
-			if (resultSet.next()) {
-				cnt = resultSet.getLong(1);
+		String sql = "select count(*) from RANDOM_NUMBER_MASTER where RANDOM_NUMBER = ?";
+		try (Connection connection = dataSource.getConnection();
+				PreparedStatement preparedStatement = connection.prepareStatement(sql)) {
+			preparedStatement.setString(1, randomNumber);
+			try (ResultSet resultSet = preparedStatement.executeQuery()) {
+				return resultSet.next() ? resultSet.getLong(1) : 0L;
 			}
 		} catch (Exception e) {
 			LOG.info("getRecordCountByRandomNumber ==> " + e.getStackTrace(), e);
 			return 0L;
-		} finally {
-			try {
-				if (connection != null) {
-					connection.close();
-				}
-			} catch (SQLException e) {
-				e.printStackTrace();
-			}
 		}
-		return cnt;
 	}
 
-//	public String insertGeneratedRandomNumber(String query) {
-//		Connection connection = null;
-//		if ("LIVE".equalsIgnoreCase(appConfig.getProperty("SERVER_TYPE_FOR_QUERY_EXECUTION"))) {
-//			// connection = DBUtil.getSSPL_PROD_Connection();
-//			connection = DBUtil.getSSPL_LIVE_Connection();
-//		} else {
-//			connection = DBUtil.getSSPL_UAT_Connection();
-//		}
-//		try {
-//			LOG.info("insert'14'digitRandomNumber Query ==> " + query);
-//			PreparedStatement preparedStatement = connection.prepareStatement(query);
-//			preparedStatement.executeUpdate();
-//			return "Success";
-//		} catch (Exception e) {
-//			LOG.info(e.getStackTrace(), e);
-//			return "Failure";
-//		} finally {
-//			try {
-//				connection.close();
-//				LOG.info("Connection Closed");
-//			} catch (Exception e2) {
-//				LOG.info(e2.getStackTrace(), e2);
-//			}
-//		}
-//
-//	}
 	public String insertGeneratedRandomNumber(String query) {
-
-	    Connection connection = null;
-	    PreparedStatement preparedStatement = null;
-
-	    try {
-
-	        if ("LIVE".equalsIgnoreCase(
-	                appConfig.getProperty("SERVER_TYPE_FOR_QUERY_EXECUTION"))) {
-
-	            connection = DBUtil.getSSPL_LIVE_Connection();
-
-	        } else {
-
-	            connection = DBUtil.getSSPL_UAT_Connection();
-	        }
-
-	        LOG.info("insert'24'digitRandomNumber Query ==> " + query);
-
-	        preparedStatement = connection.prepareStatement(query);
-
-	        int result = preparedStatement.executeUpdate();
-
-	        return result > 0 ? "Success" : "Failure";
-
-	    } catch (Exception e) {
-
-	        LOG.info("Error inserting random number", e);
-
-	        return "Failure";
-
-	    } finally {
-
-	        if (preparedStatement != null) {
-	            try {
-	                preparedStatement.close();
-	            } catch (Exception e) {
-	                LOG.info("Error closing PreparedStatement", e);
-	            }
-	        }
-
-	        if (connection != null) {
-	            try {
-	                connection.close();
-	                LOG.info("Connection Closed");
-	            } catch (Exception e) {
-	                LOG.info("Error closing Connection", e);
-	            }
-	        }
-	    }
+		try (Connection connection = dataSource.getConnection();
+				PreparedStatement preparedStatement = connection.prepareStatement(query)) {
+			LOG.info("Inserting generated random number");
+			return preparedStatement.executeUpdate() > 0 ? "Success" : "Failure";
+		} catch (Exception e) {
+			LOG.error("Error inserting generated random number", e);
+			return "Failure";
+		}
 	}
 	@SuppressWarnings("unchecked")
 	public List<SeedReportDTO> getTotalSeedCodes(String primarySec, String mastertable, String prodTable,

@@ -5,7 +5,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>DN</title>
+<title>Hanvika</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Type" content="charset=UTF-8" />
@@ -25,7 +25,7 @@ String message = request.getAttribute("message") != null
 	href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700"
 	rel="stylesheet">
 <link rel="icon" type="image/png"
-	href="<%=request.getContextPath()%>/includes/images/DN.png">
+	href="<%=request.getContextPath()%>/includes/images/HanvikaLogo.png">
 
 <style type="text/css">
 @import url('https://fonts.googleapis.com/css?family=Open+Sans');
@@ -325,7 +325,7 @@ tbody {
 		<div id="main" class="main-container logged-in" style="display: none;">
 			<div class="box">
 				<h2>
-					<img src="<%=contextPath%>/includes/images/DN.png"
+					<img src="<%=contextPath%>/includes/images/HanvikaLogo.png"
 						class="img-fluid logo" id="logoImageHome">
 				</h2>
 				<div class="input-box">
@@ -349,7 +349,7 @@ tbody {
 					<strong>AN ISO 9001-2015 CERTIFIED COMPANY</strong>
 				</h6>
 				<h2>
-					<img src="<%=contextPath%>/includes/images/DN.png"
+					<img src="<%=contextPath%>/includes/images/HanvikaLogo.png"
 						class="img-fluid productLogo" id="logoImage">
 				</h2>
 
@@ -357,13 +357,13 @@ tbody {
 				<c:choose>
 					<c:when test="${genuine == '1'}">
 						<h4 style="color: green;" class="text-center pt-4 headingText"
-							id="displayText">This is a Genuine DN Product</h4>
+							id="displayText">This is a genuine Hanvika product</h4>
 						<span><img src="<%=contextPath%>/includes/images/valid.png"
 							class="valid-img"></span>
 					</c:when>
 					<c:when test="${genuine == '2'}">
 						<h4 style="color: #28a745;" class="text-center pt-4 headingText"
-							id="displayText">This is a Genuine DN Product – Details
+							id="displayText">This is a genuine Hanvika product – Details
 							Verification Pending</h4>
 						<span><img src="<%=contextPath%>/includes/images/valid.png"
 							class="valid-img"></span>
@@ -372,7 +372,7 @@ tbody {
 						<h5 style="color: red;" class="text-center pt-4 headingText"
 							id="displayTextTop">Warning: Invalid Product</h5>
 						<h4 style="color: red;" class="text-center pt-4 headingText"
-							id="displayText">This is Not a Genuine DN Product</h4>
+							id="displayText">This product could not be verified</h4>
 						<span><img
 							src="<%=contextPath%>/includes/images/invalid.jpg"
 							class="invalid-img"></span>
@@ -386,7 +386,7 @@ tbody {
 					</c:when>
 					<c:otherwise>
 						<h5 style="color: #0c75ba;" class="text-center pt-4 headingText"
-							id="displayText">This is a Genuine DN Product</h5>
+							id="displayText">This is a genuine Hanvika product</h5>
 						<h4 style="color: #0c75ba;" class="text-center pt-4 headingText"
 							id="displayText">Verification in progress...</h4>
 					</c:otherwise>
@@ -558,7 +558,7 @@ tbody {
 		<!-- PDF Viewer (remains hidden) -->
 		<div id="pdf-page" style="display: none;">
 			<div class="pdf-container">
-				<img src="<%=contextPath%>/includes/images/DN.png"
+				<img src="<%=contextPath%>/includes/images/HanvikaLogo.png"
 					class="pdf-logo">
 				<h4 class="text-center pdf-heading">Product Information
 					Document</h4>
@@ -575,11 +575,9 @@ tbody {
 			<div class="modal-dialog modal-dialog-centered">
 				<div class="modal-content">
 					<div class="modal-body">
-						<img src="<%=contextPath%>/includes/images/DN.png"
+						<img src="<%=contextPath%>/includes/images/HanvikaLogo.png"
 							class="img-fluid logo" id="logoImageHome1">
-						<p class="mt-4 text-justify" id="scanCountText">This DN
-							Label has been Verified many times. Please call DN Customer
-							Care for Re-Verification on 1800 1003 0000</p>
+						<p class="mt-4 text-justify" id="scanCountText">This product label has been verified repeatedly. Please contact Hanvika customer care for assistance.</p>
 					</div>
 					<div class="modal-footer">
 						<button type="button" class="btn btn-danger" data-dismiss="modal">Close</button>

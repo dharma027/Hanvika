@@ -144,7 +144,6 @@ public class JWTTokenImplementation
 		PublicKey pubKey = null;
 		try 
 		{
-			// properties.load(DBUtil.class.getClassLoader().getResourceAsStream("appConfig.properties"));
 			// String certificatePath =
 			// properties.getProperty("CERTIFICATE_PATH");
 			// LOG.info("certificatePath:"+CERTIFICATE_PATH);

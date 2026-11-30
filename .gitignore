@@ -148,20 +148,15 @@ vite.config.ts.timestamp-*
 # Turbo Repo
 .turbo
 
-## Local credentials and runtime data
+# Java / Maven build output
+target/
+*.class
+
+# Local runtime configuration and generated diagnostics
 /appConfig.properties
-/src/main/res/appConfig.properties
-/src/main/res/envSettings.properties
-/src/main/res/application.properties
-/cookie*.txt
-/*.log
-/*.log.*
-/target/
-/ProductImages/*
-/ProductLeafLetPdfs/*
-/uploads/*
-!/ProductImages/.gitkeep
-!/ProductLeafLetPdfs/.gitkeep
-!/uploads/.gitkeep
-/*.err
-/*.out
+/envSettings.properties
+hanvika-*-startup.log
+hanvika-*-startup.err
+hanvika-before-cleanup-backup.zip
+*.err
+hs_err_pid*.log

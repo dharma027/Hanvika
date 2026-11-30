@@ -122,7 +122,7 @@
         }
     </style>
 </head>
-<body>
+<body class="hanvika-admin-page">
     <div class="dashboard-container">
         <%@ include file="/common/menu.jsp"%>
         
@@ -213,8 +213,8 @@
 
     <!-- ADD / EDIT MODAL -->
     <div class="modal fade" id="addCompanyModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
-        <div class="modal-dialog modal-lg modal-dialog-centered">
-            <div class="modal-content border-0 shadow-lg rounded-4">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable hanvika-form-dialog">
+            <div class="modal-content border-0 shadow-lg rounded-4 hanvika-modal">
                 <div class="modal-header bg-light">
                     <h5 class="modal-title font-weight-bold" id="modalTitle">Add Company / Plant Line</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -224,14 +224,14 @@
                         <div id="formErrorAlert" class="alert alert-danger d-none mb-3"></div>
                         <input type="hidden" id="companyEntryId">
 
-                        <div class="row g-3">
+                        <div class="row g-3 hanvika-four-field-grid">
                             <div class="col-md-6">
                                 <label class="form-label small font-weight-bold">Company ID / Code <span class="text-danger">*</span></label>
                                 <input type="text" class="form-control" id="companyId" required placeholder="e.g. C01">
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label small font-weight-bold">Company Name <span class="text-danger">*</span></label>
-                                <input type="text" class="form-control" id="companyName" required placeholder="e.g. DN Enterprises Ltd">
+                                <input type="text" class="form-control" id="companyName" required placeholder="Enter company name">
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label small font-weight-bold">Plant ID <span class="text-danger">*</span></label>
@@ -274,7 +274,7 @@
     <!-- VIEW DETAILS MODAL -->
     <div class="modal fade" id="viewDetailsModal" tabindex="-1" aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content border-0 shadow-lg rounded-4">
+            <div class="modal-content border-0 shadow-lg rounded-4 hanvika-modal">
                 <div class="modal-header bg-light">
                     <h5 class="modal-title font-weight-bold"><i class="fa-solid fa-eye me-2 text-primary"></i>Company & Plant Line Info</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
@@ -306,7 +306,7 @@
         </div>
     </div>
 
-    <!-- Master JS script ------>
+    <!-- Master JS script -->
     <script src="<%=request.getContextPath()%>/includes/MasterJs/companyMaster.js?v=<%=System.currentTimeMillis()%>"></script>
 </body>
 </html>

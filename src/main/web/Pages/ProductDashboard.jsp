@@ -32,7 +32,7 @@
         @media(max-width:1200px){.charts{grid-template-columns:1fr 1fr}.charts .panel:first-child{grid-column:1/-1}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.main-content{padding:18px 13px}.welcome{align-items:flex-start;flex-direction:column}.charts{grid-template-columns:1fr}.charts .panel:first-child{grid-column:auto}.kpis{gap:10px}.kpi{padding:14px;min-height:96px}.kpi-value{font-size:1.5rem}.kpi-label{font-size:.68rem}.search-box{min-width:170px}}
     </style>
 </head>
-<body>
+<body class="hanvika-admin-page">
 <div class="dashboard-container">
     <%@ include file="/common/menu.jsp"%>
     <div class="main-wrapper">
