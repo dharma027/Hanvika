@@ -78,7 +78,7 @@ public class MasterManagementService {
 				params.put("srch", "%" + search.trim().toLowerCase() + "%");
 			}
 
-			String countHql = "SELECT count(p.id) FROM CentralDB_ProductMaster p " + where.toString();
+			String countHql = "SELECT count(p.id) FROM ProductMaster p " + where.toString();
 			Query countQ = session.createQuery(countHql);
 			for (Map.Entry<String, Object> e : params.entrySet()) {
 				countQ.setParameter(e.getKey(), e.getValue());
@@ -94,7 +94,7 @@ public class MasterManagementService {
 			else if ("active".equalsIgnoreCase(sortBy)) validSort = "p.active";
 
 			String order = "desc".equalsIgnoreCase(sortOrder) ? "DESC" : "ASC";
-			String dataHql = "FROM CentralDB_ProductMaster p " + where.toString() + " ORDER BY " + validSort + " " + order;
+			String dataHql = "FROM ProductMaster p " + where.toString() + " ORDER BY " + validSort + " " + order;
 			Query dataQ = session.createQuery(dataHql);
 			for (Map.Entry<String, Object> e : params.entrySet()) {
 				dataQ.setParameter(e.getKey(), e.getValue());
@@ -105,7 +105,7 @@ public class MasterManagementService {
 			dataQ.setMaxResults(size);
 
 			@SuppressWarnings("unchecked")
-			List<CentralDB_ProductMaster> list = dataQ.list();
+			List<ProductMaster> list = dataQ.list();
 
 			result.put("list", list);
 			result.put("totalRecords", totalRecords);
