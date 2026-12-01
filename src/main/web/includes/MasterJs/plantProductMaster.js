@@ -13,7 +13,15 @@ var currentSortOrder = "desc";
 var searchDebounceTimer = null;
 var actionCallback = null;
 
-function getBaseUrl(endpoint) {
+function setPackUnit(value) {
+    var unit = value == null ? '' : String(value).trim();
+    var $select = $('#packUnit');
+    if (!unit) { $select.val(''); return; }
+    var exact = $select.find('option').filter(function () { return this.value === unit; }).first();
+    if (exact.length) { $select.val(unit); return; }
+    var similar = $select.find('option').filter(function () { return this.value.toLowerCase() === unit.toLowerCase(); }).first();
+    $select.append($('<option>', { value: unit, text: unit + (similar.length ? ' (saved value)' : ' (legacy value)') })).val(unit);
+}function getBaseUrl(endpoint) {
     var ctx = (typeof contextPath !== 'undefined' && contextPath !== null) ? contextPath : '';
     if (ctx && ctx.endsWith('/')) {
         ctx = ctx.substring(0, ctx.length - 1);
@@ -241,7 +249,7 @@ function editPlantProduct(id) {
                 $("#plantName").val(p.plantName || "");
                 $("#lineName").val(p.lineName || "");
                 $("#packSize").val(p.packSize || "");
-                $("#packUnit").val(p.packUnit || "");
+                setPackUnit(p.packUnit);
                 $("#mrp").val(p.mrp || "");
                 $("#unitPrice").val(p.unitPrice || "");
                 $("#noOfUnits").val(p.noOfUnits || "");

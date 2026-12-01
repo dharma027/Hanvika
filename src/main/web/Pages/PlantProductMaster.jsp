@@ -255,7 +255,7 @@
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label small font-weight-bold">Pack Unit</label>
-                                <input type="text" class="form-control" id="packUnit" placeholder="ML, GM, KG">
+                                <select class="form-select" id="packUnit"><option value="">Select pack unit</option><option value="ML">Millilitre (ML)</option><option value="LTR">Litre (LTR)</option><option value="L">Litre (L)</option><option value="GMS">Grams (GMS)</option><option value="GM">Gram (GM)</option><option value="KG">Kilogram (KG)</option><option value="MG">Milligram (MG)</option><option value="PCS">Pieces (PCS)</option><option value="NOS">Numbers (NOS)</option></select>
                             </div>
                             <div class="col-md-4">
                                 <label class="form-label small font-weight-bold">MRP (₹)</label>
