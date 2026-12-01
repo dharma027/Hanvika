@@ -288,6 +288,29 @@ tbody {
 	border-radius: 8px;
 	overflow: hidden;
 }
+/* Microsite responsive layout: keep content in normal document flow. */
+html, body { min-height:100%; height:auto!important; overflow-x:hidden; }
+body { margin:0; padding:0; }
+body > .container { width:100%; max-width:none; padding-left:clamp(8px,2vw,24px); padding-right:clamp(8px,2vw,24px); }
+#product-details { width:100%; min-height:100dvh; padding:1px 0 24px; }
+#product-details .box2 { width:min(100%,900px); max-width:900px; height:auto!important; position:relative; inset:auto; transform:none; margin:clamp(10px,2.5vh,28px) auto!important; padding:clamp(14px,3vw,30px); box-sizing:border-box; }
+#product-details .hanvika-wordmark { justify-content:center; margin:4px auto 8px; }
+#product-details .hanvika-wordmark img { width:clamp(150px,28vw,220px); max-width:72%; }
+.productLogo { display:none!important; }
+#product-details .table-responsive { width:100%; overflow-x:auto; }
+#product-details .leaflet-grid { table-layout:fixed; font-size:clamp(.72rem,1.4vw,.95rem); }
+#product-details .leaflet-grid td,#product-details .leaflet-grid th { overflow-wrap:anywhere; word-break:normal; padding:clamp(.3rem,1vw,.6rem)!important; }
+#product-details .leaflet-grid .leaflet-index { width:42px; }
+@media(max-width:600px) {
+ body > .container { padding-left:8px; padding-right:8px; }
+ #product-details .box2 { width:100%; margin:8px auto!important; padding:14px 10px; border-radius:14px!important; }
+ #product-details .table-responsive { margin-top:12px!important; }
+ #product-details .leaflet-grid { min-width:0; font-size:.76rem; }
+ #product-details .leaflet-grid td,#product-details .leaflet-grid th { padding:.32rem .36rem!important; }
+ #product-details .leaflet-grid .leaflet-index { width:32px; }
+ #product-details .leaflet-grid .leaflet-section { font-size:.95rem; }
+ #product-details .leaflet-grid .leaflet-column-head { font-size:.82rem; }
+}
 </style>
 </head>
 <body>
@@ -356,10 +379,7 @@ tbody {
 				<h6 class="text-center pt-2" style="margin-top: revert;">
 					<strong>Product authenticity • Verified by Hanvika</strong>
 				</h6>
-				<h2>
-					<img src="<%=contextPath%>/includes/images/HanvikaLogo.png"
-						class="img-fluid productLogo" id="logoImage">
-				</h2>
+				
 				<c:choose>
 					<c:when test="${genuine == '1'}">
 						<h4 style="color: green;" class="text-center pt-4 headingText"
@@ -415,19 +435,16 @@ tbody {
 						<tbody>
 							<c:if test="${genuine == '1'}">
 								<c:if test="${product != null}">
-								<tr><td class="leaflet-index">1</td><td class="leaflet-label">Gazette Notification Number and Date</td><td>${product.gazetteNotification}</td></tr>
-								<tr><td class="leaflet-index">2</td><td class="leaflet-label">Category of the product</td><td>${product.productCategory}</td></tr>
-								<tr><td class="leaflet-index">3</td><td class="leaflet-label">Name of the Title</td><td>${product.productName}</td></tr>
-								<tr><td class="leaflet-index">4</td><td class="leaflet-label">TG Licence No</td><td>${product.licNumber}</td></tr>
-								<tr><td class="leaflet-index">5</td><th colspan="2" class="text-center leaflet-section">COMPOSITION</th></tr>
-								<tr><td class="leaflet-index"></td><th class="leaflet-column-head">Ingredients</th><th class="leaflet-column-head">Content</th></tr>
-								<c:forEach var="row" items="${compositionRows}"><tr><td class="leaflet-index">(${row[0]})</td><td>${row[1]}</td><td>${row[2]}</td></tr></c:forEach>
-								<tr><td class="leaflet-index">6</td><th colspan="2" class="text-center leaflet-section">SPECIFICATIONS</th></tr>
-								<tr><td class="leaflet-index"></td><th class="leaflet-column-head">Parameters</th><th class="leaflet-column-head">Value</th></tr>
-								<c:forEach var="row" items="${specificationRows}"><tr><td class="leaflet-index">(${row[0]})</td><td>${row[1]}</td><td>${row[2]}</td></tr></c:forEach>
-								<tr><td class="leaflet-index">7</td><td class="leaflet-label">Name of the crop</td><td>${product.cropName}</td></tr>
-								<tr><td class="leaflet-index">8</td><td class="leaflet-label">Dosage</td><td>${product.dosage}</td></tr>
-								<tr><td class="leaflet-index">9</td><td class="leaflet-label">Leaflet Information</td><td><c:choose><c:when test="${product.leafLetPAth != null && product.leafLetPAth != ''}"><a href="${pageContext.request.contextPath}${product.leafLetPAth}" target="leafletFrame" data-toggle="modal" data-target="#leafletModal" aria-controls="leafletModal" onclick="openHanvikaLeaflet(this.href); return false;">Click to View Leaflet</a></c:when><c:otherwise>Not Available</c:otherwise></c:choose></td></tr>
+									<c:set var="sectionNumber" value="0" />
+									<c:if test="${not empty fn:trim(product.gazetteNotification)}"><c:set var="sectionNumber" value="${sectionNumber + 1}" /><tr><td class="leaflet-index">${sectionNumber}</td><td class="leaflet-label">Gazette Notification Number and Date</td><td>${product.gazetteNotification}</td></tr></c:if>
+									<c:if test="${not empty fn:trim(product.productCategory)}"><c:set var="sectionNumber" value="${sectionNumber + 1}" /><tr><td class="leaflet-index">${sectionNumber}</td><td class="leaflet-label">Category of the product</td><td>${product.productCategory}</td></tr></c:if>
+									<c:if test="${not empty fn:trim(product.productName)}"><c:set var="sectionNumber" value="${sectionNumber + 1}" /><tr><td class="leaflet-index">${sectionNumber}</td><td class="leaflet-label">Name of the Title</td><td>${product.productName}</td></tr></c:if>
+									<c:if test="${not empty fn:trim(product.licNumber)}"><c:set var="sectionNumber" value="${sectionNumber + 1}" /><tr><td class="leaflet-index">${sectionNumber}</td><td class="leaflet-label">TG Licence No</td><td>${product.licNumber}</td></tr></c:if>
+									<c:if test="${not empty compositionRows}"><c:set var="sectionNumber" value="${sectionNumber + 1}" /><tr><td class="leaflet-index">${sectionNumber}</td><th colspan="2" class="text-center leaflet-section">COMPOSITION</th></tr><tr><td class="leaflet-index"></td><th class="leaflet-column-head">Ingredients</th><th class="leaflet-column-head">Content</th></tr><c:forEach var="row" items="${compositionRows}"><tr><td class="leaflet-index">(${row[0]})</td><td>${row[1]}</td><td>${row[2]}</td></tr></c:forEach></c:if>
+									<c:if test="${not empty specificationRows}"><c:set var="sectionNumber" value="${sectionNumber + 1}" /><tr><td class="leaflet-index">${sectionNumber}</td><th colspan="2" class="text-center leaflet-section">SPECIFICATIONS</th></tr><tr><td class="leaflet-index"></td><th class="leaflet-column-head">Parameters</th><th class="leaflet-column-head">Value</th></tr><c:forEach var="row" items="${specificationRows}"><tr><td class="leaflet-index">(${row[0]})</td><td>${row[1]}</td><td>${row[2]}</td></tr></c:forEach></c:if>
+									<c:if test="${not empty fn:trim(product.cropName)}"><c:set var="sectionNumber" value="${sectionNumber + 1}" /><tr><td class="leaflet-index">${sectionNumber}</td><td class="leaflet-label">Name of the crop</td><td>${product.cropName}</td></tr></c:if>
+									<c:if test="${not empty fn:trim(product.dosage)}"><c:set var="sectionNumber" value="${sectionNumber + 1}" /><tr><td class="leaflet-index">${sectionNumber}</td><td class="leaflet-label">Dosage</td><td>${product.dosage}</td></tr></c:if>
+									<c:if test="${not empty fn:trim(product.leafLetPAth)}"><c:set var="sectionNumber" value="${sectionNumber + 1}" /><tr><td class="leaflet-index">${sectionNumber}</td><td class="leaflet-label">Leaflet Information</td><td><a href="${pageContext.request.contextPath}${product.leafLetPAth}" target="leafletFrame" data-toggle="modal" data-target="#leafletModal" aria-controls="leafletModal" onclick="openHanvikaLeaflet(this.href); return false;">Click to View Leaflet</a></td></tr></c:if>
 								</c:if>
 								<c:if test="${product == null}">
 								<tr>
