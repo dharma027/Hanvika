@@ -339,19 +339,35 @@ public class QRScanControllerHNVK {
 	    java.text.SimpleDateFormat sdf = new java.text.SimpleDateFormat("dd-MM-yyyy");
 	    return sdf.format(date);
 	}
-
-	/** Converts the stored label|value~label|value leaflet text into table rows. */
+	/** Parses legacy delimiter rows and multiline label/value entries for the microsite table. */
 	private List<String[]> parseLeafletRows(String details) {
 		List<String[]> rows = new ArrayList<>();
 		if (details == null || details.trim().isEmpty()) return rows;
-		String[] roman = {"i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"};
-		for (String entry : details.split("~")) {
+		String normalized = details.replace("\r\n", "\n").replace('\r', '\n').replace("~", "\n");
+		for (String raw : normalized.split("\n")) {
+			String entry = raw == null ? "" : raw.trim();
+			if (entry.isEmpty()) continue;
+
 			String[] cells = entry.split("\\|", 2);
-			if (cells.length == 2 && !cells[0].trim().isEmpty()) {
-				String marker = rows.size() < roman.length ? roman[rows.size()] : Integer.toString(rows.size() + 1);
-				rows.add(new String[] {marker, cells[0].trim(), cells[1].trim()});
-			}
+			if (cells.length != 2) cells = entry.split("\\s+[—–−-]\\s+", 2);
+			if (cells.length != 2) cells = entry.split("\\s*[:=]\\s*", 2);
+			String label = cells[0].trim().replaceFirst("(?i)^\\(?([ivxlcdm]+|\\d+)\\)?[.)]?\\s+", "");
+			String value = cells.length == 2 ? cells[1].trim() : "";
+			rows.add(new String[] {toRomanNumber(rows.size() + 1), label, value});
 		}
 		return rows;
+	}
+
+	private String toRomanNumber(int number) {
+		int[] values = {1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1};
+		String[] numerals = {"m", "cm", "d", "cd", "c", "xc", "l", "xl", "x", "ix", "v", "iv", "i"};
+		StringBuilder roman = new StringBuilder();
+		for (int i = 0; i < values.length; i++) {
+			while (number >= values[i]) {
+				roman.append(numerals[i]);
+				number -= values[i];
+			}
+		}
+		return roman.toString();
 	}
 }
