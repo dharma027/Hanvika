@@ -1,12 +1,12 @@
 /* Shared Hanvika admin theme for the product, company, user and role masters. */
 :root {
-    --hanvika-green: #2f713e;
+    --hanvika-green: #397844;
     --hanvika-green-dark: #205532;
-    --hanvika-green-soft: #edf6e9;
+    --hanvika-green-soft: #f3f8ef;
     --hanvika-red: #c9363e;
     --hanvika-ink: #203329;
-    --hanvika-muted: #58695d;
-    --hanvika-border: #d8e4d8;
+    --hanvika-muted: #607066;
+    --hanvika-border: #dce7dc;
 }
 
 .hanvika-admin-page {

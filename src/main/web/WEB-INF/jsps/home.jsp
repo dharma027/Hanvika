@@ -56,7 +56,7 @@ function checkAlreadyLoggedIn()
     vertical-align: sub;
 }
 </style>
-<body id="page-top"> 
+<body id="page-top" class="hanvika-admin-page"> 
 	<div class="ajax-loader" style="display:none;">
 		<div class="cv-spinner">
 			<span class="spinner"></span>

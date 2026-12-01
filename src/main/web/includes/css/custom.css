@@ -121,149 +121,105 @@ color: #eee;
     pointer-events: none;
 }
 
-/* ============================= */
-/*        SYNERGY UI THEME       */
-/* ============================= */
-
+/* Hanvika brand tokens shared by the management screens. */
 :root {
-    --synergy-blue: #1f4e8c;
-    --synergy-green: #39b54a;
-    --synergy-light-bg: #f4f8fb;
-    --synergy-card-bg: #ffffff;
-    --synergy-text-dark: #2c3e50;
+    --hanvika-forest: #205532;
+    --hanvika-green: #397844;
+    --hanvika-leaf: #78a95a;
+    --hanvika-pale: #f3f8ef;
+    --hanvika-surface: #ffffff;
+    --hanvika-ink: #203329;
+    --hanvika-muted: #607066;
+    --hanvika-border: #dce7dc;
 }
 
-/* ===== Page Background ===== */
-body {
-    background: linear-gradient(135deg, #eef5fb 0%, #f6fbf4 100%);
-    font-family: 'Segoe UI', sans-serif;
-    color: var(--synergy-text-dark);
+.hanvika-admin-page {
+    color: var(--hanvika-ink);
+    background: linear-gradient(135deg, #f3f8ef 0%, #f8faf7 58%, #eef5e9 100%);
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
 }
 
-/* ===== Headings ===== */
-h1, h2, h3, h4, h5 {
-    color: var(--synergy-blue);
+.hanvika-admin-page h1,
+.hanvika-admin-page h2,
+.hanvika-admin-page h3,
+.hanvika-admin-page h4,
+.hanvika-admin-page h5 {
+    color: var(--hanvika-forest);
+}
+
+.hanvika-admin-page button,
+.hanvika-admin-page .btn,
+.hanvika-admin-page input[type="submit"] {
+    border-radius: 9px;
     font-weight: 600;
+    transition: color .18s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease;
 }
 
-/* ===== Buttons Upgrade ===== */
-button,
-.btn,
-input[type="submit"] {
-    border-radius: 30px !important;
-    padding: 8px 22px !important;
-    font-weight: 500;
-    transition: all 0.3s ease;
-}
-
-/* Primary Buttons */
-.btn-primary,
-button.primary {
-    background: linear-gradient(90deg, var(--synergy-blue), var(--synergy-green));
-    border: none;
+.hanvika-admin-page .btn-primary,
+.hanvika-admin-page button.primary {
+    border-color: var(--hanvika-forest);
+    background: linear-gradient(110deg, var(--hanvika-green), var(--hanvika-forest));
     color: #fff;
 }
 
-.btn-primary:hover,
-button.primary:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+.hanvika-admin-page .btn-primary:hover,
+.hanvika-admin-page button.primary:hover {
+    border-color: #174326;
+    background: linear-gradient(110deg, #34753f, #174326);
+    box-shadow: 0 5px 14px rgba(32, 85, 50, .18);
 }
 
-/* ===== Dashboard Tiles / Boxes ===== */
-.dashboard-box,
-.card,
-.tile,
-.panel {
-    background: var(--synergy-card-bg);
-    border-radius: 18px !important;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.06);
-    border: none !important;
-    transition: all 0.3s ease;
+.hanvika-admin-page .dashboard-box,
+.hanvika-admin-page .card,
+.hanvika-admin-page .tile,
+.hanvika-admin-page .panel {
+    background: var(--hanvika-surface);
+    border-color: var(--hanvika-border);
+    box-shadow: 0 8px 24px rgba(37, 75, 45, .07);
 }
 
-.dashboard-box:hover,
-.card:hover,
-.tile:hover,
-.panel:hover {
-    transform: translateY(-6px);
+.hanvika-admin-page .table {
+    background: var(--hanvika-surface);
+    color: var(--hanvika-ink);
 }
 
-/* ===== Tables Modern Look ===== */
-table {
+.hanvika-admin-page .table thead,
+.hanvika-admin-page .table thead th {
+    background: var(--hanvika-forest);
+    color: #fff;
+}
+
+.hanvika-admin-page .table th {
+    border-color: rgba(255, 255, 255, .14);
+    font-weight: 700;
+}
+
+.hanvika-admin-page .table td {
+    border-color: #e8eee8;
+}
+
+.hanvika-admin-page .navbar,
+.hanvika-admin-page .header,
+.hanvika-admin-page .topbar {
     background: #fff;
-    border-radius: 15px;
-    overflow: hidden;
+    box-shadow: 0 3px 16px rgba(34, 72, 43, .06);
 }
 
-/* table thead { */
-/*     background: linear-gradient(90deg, var(--synergy-blue), var(--synergy-green)); */
-/*     color: #fff; */
-/* } */
+.hanvika-admin-page a { color: var(--hanvika-green); }
+.hanvika-admin-page a:hover { color: var(--hanvika-forest); text-decoration: none; }
 
-
-.table thead {
-    background: linear-gradient(90deg, #1f4e8c, #39b54a);
-    color: #ffffff;
+.hanvika-admin-page input:not([type="checkbox"]):not([type="radio"]),
+.hanvika-admin-page select,
+.hanvika-admin-page textarea {
+    border-color: var(--hanvika-border);
+    border-radius: 8px;
 }
 
-table th {
-    border: none !important;
-    font-weight: 500;
-}
-
-table td {
-    border-color: #eef1f5 !important;
-}
-
-/* ===== Navigation Bar Enhancement ===== */
-.navbar,
-.header,
-.topbar {
-    background: #ffffff !important;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
-}
-
-/* Active Menu Highlight */
-.navbar a.active,
-.nav-link.active {
-    color: var(--synergy-green) !important;
-    font-weight: 600;
-}
-
-/* ===== Links ===== */
-a {
-    color: var(--synergy-blue);
-    transition: 0.3s;
-}
-
-a:hover {
-    color: var(--synergy-green);
-    text-decoration: none;
-}
-
-/* ===== Form Controls ===== */
-input,
-select,
-textarea {
-    border-radius: 12px !important;
-    border: 1px solid #dde6ef !important;
-    padding: 8px 12px;
-}
-
-input:focus,
-select:focus,
-textarea:focus {
-    border-color: var(--synergy-green) !important;
-    box-shadow: 0 0 0 3px rgba(57,181,74,0.1);
-}
-
-/* ===== Section Spacing ===== */
-.section,
-.container,
-.content-wrapper {
-    padding-top: 20px;
-    padding-bottom: 20px;
+.hanvika-admin-page input:focus,
+.hanvika-admin-page select:focus,
+.hanvika-admin-page textarea:focus {
+    border-color: var(--hanvika-green);
+    box-shadow: 0 0 0 3px rgba(57, 120, 68, .12);
 }
 
 

@@ -266,7 +266,7 @@ thead {
 }		    
     </style>
 </head> 
-<body> 
+<body class="hanvika-admin-page"> 
 
      <div class="container">
         <div id="main" class="main-container logged-in" style="display:none;">
