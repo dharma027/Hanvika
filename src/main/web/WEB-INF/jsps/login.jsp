@@ -8,7 +8,7 @@
     <title>Sign in | Hanvika Product Verification</title>
     <link rel="icon" type="image/png" href="<%=request.getContextPath()%>/includes/images/HanvikaLogo.png">
     <link rel="stylesheet" href="<%=request.getContextPath()%>/includes/css/all.min.css?v=20261201-icons">
-    <link rel="stylesheet" href="<%=request.getContextPath()%>/includes/css/login.css?v=20261201-login">
+    <link rel="stylesheet" href="<%=request.getContextPath()%>/includes/css/login.css?v=20261201-height-fix1">
     <script src="<%=request.getContextPath()%>/includes/js/jquery-3.3.1.js"></script>
     <%
         String message = request.getAttribute("message") != null ? (String) request.getAttribute("message") : "";
