@@ -151,7 +151,7 @@ public class MasterManagementService {
 				product.setQrUid(java.util.UUID.randomUUID().toString());
 			}
 			// Duplicate check: productCode must be unique for active records
-			String dupSql = "SELECT count(id) FROM central_db_product_master WHERE PRODUCT_CODE = :code "
+			String dupSql = "SELECT count(id) FROM CENTRAL_DB_PRODUCT_MASTER WHERE PRODUCT_CODE = :code "
 					+ (product.getId() != null ? " AND ID != " + product.getId() : "");
 			Number dupCount = (Number) session.createSQLQuery(dupSql).setParameter("code", product.getProductCode().trim()).uniqueResult();
 			if (dupCount != null && dupCount.longValue() > 0) {

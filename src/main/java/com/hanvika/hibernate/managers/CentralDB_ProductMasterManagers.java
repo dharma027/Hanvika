@@ -73,7 +73,7 @@ public class CentralDB_ProductMasterManagers extends GenericManager<CentralDB_Pr
 //				return null;
 //			}
 //		} else {
-//			return null;
+//			return null;̥
 //		}
 //	}
 	public boolean existsByProductNameAndCompanyCodeAndEffectiveFromDate(String productName, String companyCode,
@@ -85,7 +85,7 @@ public class CentralDB_ProductMasterManagers extends GenericManager<CentralDB_Pr
 		}
 
 		// Use actual table name and column names (not entity/property names)
-		String sql = "SELECT COUNT(*) " + "FROM central_db_product_master " + // real table name (adjust)
+		String sql = "SELECT COUNT(*) " + "FROM CENTRAL_DB_PRODUCT_MASTER " + // real table name (adjust)
 				"WHERE active = 1 " + "  AND PRODUCT_NAME     = :productName " + // real column name
 				"  AND COMPANY_ID     = :companyCode " + "  AND EFFECTIVE_FROM_DATE = :effectiveFromDate";
 
