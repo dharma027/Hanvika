@@ -12,6 +12,24 @@ function signOut()
 	var curURL = ((location.href).split('Pages/'))[0];
 	location.href = curURL + "home?actionName=signout"; 
 }
+
+document.addEventListener('DOMContentLoaded', function () {
+    var sidebar = document.getElementById('hanvikaSidebar');
+    var toggle = document.getElementById('hanvikaSidebarToggle');
+    if (!sidebar || !toggle) return;
+
+    var collapsed = localStorage.getItem('hanvika.sidebar.collapsed') === 'true';
+    document.body.classList.toggle('sidebar-collapsed', collapsed);
+    toggle.setAttribute('aria-expanded', String(!collapsed));
+
+    toggle.addEventListener('click', function () {
+        collapsed = !document.body.classList.contains('sidebar-collapsed');
+        document.body.classList.toggle('sidebar-collapsed', collapsed);
+        localStorage.setItem('hanvika.sidebar.collapsed', String(collapsed));
+        toggle.setAttribute('aria-expanded', String(!collapsed));
+        toggle.setAttribute('title', collapsed ? 'Expand sidebar' : 'Collapse sidebar');
+    });
+});
 </script>
 
 <style>
@@ -139,8 +157,13 @@ function signOut()
     <input type="hidden" name="userID" id="userID" value="<%=userInfo1!=null?userInfo1.getId():""%>">
     <input type="hidden" name="contextPath" id="contextPath" value="<%=request.getContextPath()%>">
 
-    <div class="topbar-title-area">
+    <div class="topbar-heading-group">
+        <button type="button" class="sidebar-toggle" id="hanvikaSidebarToggle" aria-label="Toggle navigation sidebar" aria-controls="hanvikaSidebar" aria-expanded="true" title="Collapse sidebar">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+        <div class="topbar-title-area">
         <h5><%= request.getAttribute("pageTitle") != null ? request.getAttribute("pageTitle") : "Hanvika Product Master" %></h5>
+        </div>
     </div>
 
     <div class="dropdown">

@@ -83,11 +83,24 @@ body.hanvika-admin-page {
     backdrop-filter: blur(16px);
 }
 .hanvika-admin-page .topbar-title-area h5 { color: #f4fbf7 !important; }
+.hanvika-admin-page .sidebar-toggle { border-color: rgba(216,239,131,.32); color: var(--hanvika-leaf); }
 .hanvika-admin-page .topbar-user-link { color: #f4fbf7 !important; }
 .hanvika-admin-page .topbar-user-link:hover { background: rgba(255,255,255,.1) !important; }
 .hanvika-admin-page .topbar-avatar { background: linear-gradient(135deg,#20a46b,#007e70) !important; }
 .hanvika-admin-page .topbar-avatar .status-dot { border-color: #07515a !important; }
 .hanvika-admin-page .custom-profile-menu { z-index: 1200; background: #f8fcfa; }
+
+/* Keep the compact rail rules stronger than page-specific sidebar styling. */
+.hanvika-admin-page.sidebar-collapsed .sidebar-wrapper {
+    width: 78px !important;
+    min-width: 78px !important;
+    flex: 0 0 78px !important;
+}
+.hanvika-admin-page.sidebar-collapsed .sidebar-brand { justify-content: center !important; padding: 0 8px !important; }
+.hanvika-admin-page.sidebar-collapsed .sidebar-nav-container { padding: 24px 9px !important; }
+.hanvika-admin-page.sidebar-collapsed .sidebar-submenu-link { justify-content: center !important; gap: 0 !important; margin: 5px 0 !important; padding: 13px 8px !important; }
+.hanvika-admin-page.sidebar-collapsed .sidebar-submenu-link span { display: none !important; }
+.hanvika-admin-page.sidebar-collapsed .sidebar-submenu-link i { width: 24px; margin: 0 !important; text-align: center; font-size: 1.1rem; }
 
 /* Glass panels retain readable dark ink over the login's photographic backdrop. */
 .hanvika-admin-page .dashboard-header,
@@ -247,6 +260,7 @@ body.hanvika-admin-page {
     body.hanvika-admin-page { background-attachment: scroll !important; }
     .hanvika-admin-page .dashboard-container { display: block !important; overflow: visible !important; }
     .hanvika-admin-page .sidebar-wrapper { width: 100% !important; min-width: 0 !important; min-height: 0; }
+    .hanvika-admin-page.sidebar-collapsed .sidebar-wrapper { display: none !important; }
     .hanvika-admin-page .sidebar-brand { height: 68px; }
     .hanvika-admin-page .sidebar-brand img { max-width: 170px; max-height: 54px; }
     .hanvika-admin-page .sidebar-nav-container { padding: 8px 10px; overflow-x: auto; }

@@ -17,6 +17,61 @@
     min-width: 0;
 }
 
+/* Shared hamburger control and collapsible navigation rail. */
+.topbar-heading-group {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    gap: 14px;
+}
+.sidebar-toggle {
+    display: inline-grid;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.28);
+    border-radius: 12px;
+    color: #efffa7;
+    background: rgba(255,255,255,.09);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: background .18s ease, transform .18s ease;
+}
+.sidebar-toggle:hover { background: rgba(255,255,255,.17); transform: translateY(-1px); }
+.sidebar-wrapper { transition: width .24s ease, min-width .24s ease, flex-basis .24s ease, transform .24s ease; }
+.sidebar-brand a { display: inline-flex; align-items: center; justify-content: center; }
+.sidebar-wrapper .sidebar-submenu-link span { min-width: 0; }
+.sidebar-collapsed .sidebar-wrapper {
+    width: 78px !important;
+    min-width: 78px !important;
+    flex: 0 0 78px !important;
+}
+.sidebar-collapsed .sidebar-brand { justify-content: center !important; padding: 0 8px !important; }
+.sidebar-collapsed .sidebar-brand img { display: none !important; }
+.sidebar-collapsed .sidebar-brand a {
+    width: 44px;
+    height: 44px;
+    overflow: hidden;
+    background: url('../images/hanvika-mark.svg') center / contain no-repeat;
+}
+.sidebar-collapsed .sidebar-brand a img { display: none; }
+.sidebar-collapsed .sidebar-nav-container { padding: 24px 9px !important; }
+.sidebar-collapsed .sidebar-submenu-link {
+    justify-content: center !important;
+    gap: 0 !important;
+    margin: 5px 0 !important;
+    padding: 13px 8px !important;
+}
+.sidebar-collapsed .sidebar-submenu-link span { display: none !important; }
+.sidebar-collapsed .sidebar-submenu-link i { width: 24px; margin: 0 !important; text-align: center; font-size: 1.1rem; }
+
+@media (max-width: 700px) {
+    .topbar-heading-group { gap: 9px; }
+    .sidebar-toggle { width: 38px; height: 38px; flex-basis: 38px; }
+    .sidebar-collapsed .sidebar-wrapper { display: none !important; }
+}
+
 .hanvika-admin-page .breadcrumb {
     padding: .55rem .85rem;
     margin-bottom: .85rem;
