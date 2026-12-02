@@ -1,0 +1,275 @@
+/* Login-inspired Hanvika theme shared by dashboard and master screens. */
+:root {
+    --hanvika-forest: #083b42;
+    --hanvika-forest-deep: #032d39;
+    --hanvika-teal: #007e70;
+    --hanvika-green: #20a46b;
+    --hanvika-leaf: #d8ef83;
+    --hanvika-ink: #173d43;
+    --hanvika-muted: #607a7d;
+    --hanvika-line: rgba(255,255,255,.48);
+    --hanvika-glass: rgba(238,248,246,.91);
+    --hanvika-shadow: 0 18px 48px rgba(1,35,43,.2);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body.hanvika-admin-page {
+    min-height: 100%;
+    width: 100%;
+}
+
+body.hanvika-admin-page {
+    min-height: 100vh;
+    margin: 0;
+    color: var(--hanvika-ink) !important;
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif !important;
+    background: linear-gradient(115deg, rgba(1,39,51,.78), rgba(4,77,72,.57) 52%, rgba(2,38,47,.72)), url('../images/hanvika-login-farm-clean.png') center / cover fixed no-repeat !important;
+}
+
+.hanvika-admin-page .dashboard-container { min-height: 100vh; width: 100%; background: transparent !important; }
+.hanvika-admin-page .main-wrapper { min-width: 0; background: transparent !important; }
+.hanvika-admin-page .main-content {
+    min-width: 0;
+    padding: 28px 32px 36px !important;
+    background: transparent !important;
+}
+
+/* Sidebar echoes the login's deep teal glass treatment. */
+.hanvika-admin-page .sidebar-wrapper {
+    position: relative;
+    z-index: 2;
+    flex: 0 0 260px;
+    width: 260px !important;
+    min-width: 260px !important;
+    min-height: 100vh;
+    background: linear-gradient(180deg, rgba(3,45,57,.97), rgba(5,71,68,.94)) !important;
+    border-right: 1px solid rgba(255,255,255,.2) !important;
+    box-shadow: 12px 0 34px rgba(0,26,36,.2) !important;
+}
+.hanvika-admin-page .sidebar-brand {
+    height: 90px;
+    padding: 0 22px;
+    border-bottom: 1px solid rgba(255,255,255,.18) !important;
+    background: transparent !important;
+}
+.hanvika-admin-page .sidebar-brand img { max-width: 210px; filter: drop-shadow(0 3px 10px rgba(0,0,0,.22)); }
+.hanvika-admin-page .sidebar-nav-container { padding: 24px 16px; }
+.hanvika-admin-page .sidebar-link,
+.hanvika-admin-page .sidebar-submenu-link {
+    color: rgba(240,250,246,.86) !important;
+    border: 1px solid transparent;
+    transition: background .18s ease, color .18s ease, transform .18s ease;
+}
+.hanvika-admin-page .sidebar-link i,
+.hanvika-admin-page .sidebar-submenu-link i { color: var(--hanvika-leaf) !important; }
+.hanvika-admin-page .sidebar-link:hover,
+.hanvika-admin-page .sidebar-submenu-link:hover,
+.hanvika-admin-page .sidebar-submenu-link.active-sub {
+    color: #fff !important;
+    border-color: rgba(216,239,131,.24);
+    background: linear-gradient(100deg, rgba(0,157,120,.38), rgba(0,108,131,.27)) !important;
+    transform: translateX(2px);
+}
+
+/* Shared topbar, including the inline styles in common/topbar.jsp. */
+.hanvika-admin-page .custom-topbar {
+    position: relative;
+    z-index: 5;
+    min-height: 70px;
+    background: rgba(4,48,58,.88) !important;
+    border-bottom: 1px solid rgba(255,255,255,.2) !important;
+    box-shadow: 0 8px 28px rgba(0,25,35,.15) !important;
+    backdrop-filter: blur(16px);
+}
+.hanvika-admin-page .topbar-title-area h5 { color: #f4fbf7 !important; }
+.hanvika-admin-page .topbar-user-link { color: #f4fbf7 !important; }
+.hanvika-admin-page .topbar-user-link:hover { background: rgba(255,255,255,.1) !important; }
+.hanvika-admin-page .topbar-avatar { background: linear-gradient(135deg,#20a46b,#007e70) !important; }
+.hanvika-admin-page .topbar-avatar .status-dot { border-color: #07515a !important; }
+.hanvika-admin-page .custom-profile-menu { z-index: 1200; background: #f8fcfa; }
+
+/* Glass panels retain readable dark ink over the login's photographic backdrop. */
+.hanvika-admin-page .dashboard-header,
+.hanvika-admin-page .welcome,
+.hanvika-admin-page .glass-card,
+.hanvika-admin-page .glass-card.mb-4,
+.hanvika-admin-page .kpi,
+.hanvika-admin-page .panel,
+.hanvika-admin-page .products-panel {
+    border: 1px solid rgba(255,255,255,.62) !important;
+    border-radius: 18px !important;
+    background: var(--hanvika-glass) !important;
+    box-shadow: var(--hanvika-shadow) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(125%);
+    backdrop-filter: blur(16px) saturate(125%);
+}
+.hanvika-admin-page .dashboard-header {
+    border-left: 4px solid var(--hanvika-leaf) !important;
+    padding: 20px 22px;
+}
+.hanvika-admin-page .welcome {
+    margin-bottom: 22px;
+    padding: 20px 22px;
+    border: 1px solid rgba(255,255,255,.62);
+    border-left: 4px solid var(--hanvika-leaf);
+    border-radius: 18px;
+    box-shadow: var(--hanvika-shadow);
+    -webkit-backdrop-filter: blur(16px) saturate(125%);
+    backdrop-filter: blur(16px) saturate(125%);
+}
+.hanvika-admin-page .dashboard-header h2,
+.hanvika-admin-page .dashboard-header h2,
+.hanvika-admin-page .dashboard-header h2 > i,
+.hanvika-admin-page .main-content h1,
+.hanvika-admin-page .main-content h2,
+.hanvika-admin-page .main-content h3,
+.hanvika-admin-page .welcome h1,
+.hanvika-admin-page .panel-heading h2,
+.hanvika-admin-page .products-head h2 { color: #123e43 !important; }
+.hanvika-admin-page .dashboard-header h2 > i,
+.hanvika-admin-page .kpi-icon { background: rgba(0,126,112,.12) !important; color: var(--hanvika-teal) !important; }
+.hanvika-admin-page .dashboard-header p,
+.hanvika-admin-page .welcome p,
+.hanvika-admin-page .panel-heading p,
+.hanvika-admin-page .main-content > .small.text-muted,
+.hanvika-admin-page .table-foot { color: var(--hanvika-muted) !important; }
+.hanvika-admin-page .eyebrow { color: #087a6c !important; }
+.hanvika-admin-page .kpi-label { color: #577477 !important; }
+.hanvika-admin-page .kpi-value { color: #123e43 !important; }
+.hanvika-admin-page .kpi:nth-child(3) .kpi-icon { color: #c43c49 !important; background: #fff0ed !important; }
+.hanvika-admin-page .kpi:nth-child(4) .kpi-icon { color: #246f92 !important; background: #eaf4fa !important; }
+
+.hanvika-admin-page .glass-card.p-0,
+.hanvika-admin-page .products-panel { padding: 0 !important; overflow: hidden; }
+.hanvika-admin-page .glass-card.mb-4 .input-group-text { background: #edf7f5 !important; border-color: #ccdfdc !important; }
+.hanvika-admin-page .btn-add-primary,
+.hanvika-admin-page .btn-brand {
+    border: 1px solid rgba(216,239,131,.55) !important;
+    border-radius: 12px !important;
+    padding: 11px 17px;
+    color: #fff !important;
+    background: linear-gradient(115deg,#009d78,#006c83) !important;
+    box-shadow: 0 9px 22px rgba(0,85,86,.25) !important;
+    font-weight: 750;
+}
+.hanvika-admin-page .btn-add-primary:hover,
+.hanvika-admin-page .btn-brand:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.hanvika-admin-page .btn-zip,
+.hanvika-admin-page .main-content .btn-outline-success {
+    border-color: rgba(0,126,112,.42) !important;
+    color: #087365 !important;
+    background: rgba(255,255,255,.72) !important;
+    border-radius: 10px;
+    font-weight: 700;
+}
+.hanvika-admin-page .btn-zip:hover,
+.hanvika-admin-page .main-content .btn-outline-success:hover { background: #e2f3eb !important; }
+
+.hanvika-admin-page .form-control,
+.hanvika-admin-page .form-select,
+.hanvika-admin-page .search-box {
+    min-height: 42px;
+    border: 1px solid #c8dddc !important;
+    border-radius: 10px !important;
+    color: #173d43 !important;
+    background-color: rgba(255,255,255,.9) !important;
+}
+.hanvika-admin-page .form-control:focus,
+.hanvika-admin-page .form-select:focus,
+.hanvika-admin-page .search-box:focus {
+    border-color: #20a46b !important;
+    box-shadow: 0 0 0 3px rgba(32,164,107,.16) !important;
+}
+.hanvika-admin-page .form-label,
+.hanvika-admin-page label { color: #264c4c; }
+
+.hanvika-admin-page .table-responsive {
+    border: 1px solid rgba(255,255,255,.64) !important;
+    border-radius: 14px !important;
+    background: rgba(247,252,250,.94) !important;
+    scrollbar-color: #61a899 #e9f3f0;
+}
+.hanvika-admin-page .table thead th,
+.hanvika-admin-page .custom-table thead th,
+.hanvika-admin-page .product-table thead th {
+    padding: 13px 12px !important;
+    border: 0 !important;
+    color: #f5fffb !important;
+    background: linear-gradient(100deg,#075b57,#083b42) !important;
+    font-size: .7rem !important;
+    font-weight: 800 !important;
+    letter-spacing: .055em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.hanvika-admin-page .table tbody td,
+.hanvika-admin-page .custom-table tbody td,
+.hanvika-admin-page .product-table tbody td {
+    padding: 13px 12px !important;
+    border-color: #e0ece8 !important;
+    color: #24484a !important;
+    font-size: .82rem;
+    vertical-align: middle;
+}
+.hanvika-admin-page #companyTable tbody tr,
+.hanvika-admin-page #userTable tbody tr,
+.hanvika-admin-page .custom-table tbody tr { height: 64px; }
+.hanvika-admin-page .table tbody tr:nth-child(even) > *,
+.hanvika-admin-page .custom-table tbody tr:nth-child(even) > * { background-color: rgba(228,243,238,.62) !important; }
+.hanvika-admin-page .table tbody tr:hover > *,
+.hanvika-admin-page .custom-table tbody tr:hover > * { background-color: #dff2e9 !important; }
+.hanvika-admin-page .product-title { color: #145748 !important; }
+.hanvika-admin-page .uid { color: #557576 !important; }
+.hanvika-admin-page .status-pill { background: #e0f5e7; color: #176a48; }
+.hanvika-admin-page .status-pill.inactive { background: #fff0ed; color: #ad3943; }
+.hanvika-admin-page .pagination .page-link { border-color: #c8dddc; color: #087365; }
+.hanvika-admin-page .pagination .active .page-link { border-color: #007e70; background: #007e70; color: #fff; }
+.hanvika-admin-page .main-content .text-primary { color: #087365 !important; }
+.hanvika-admin-page .main-content .btn-outline-primary { border-color: #8ebac2; color: #075d75; border-radius: 10px; font-weight: 700; }
+.hanvika-admin-page .main-content .btn-outline-primary:hover { color: #fff; background: #075d75; }
+.hanvika-admin-page .main-footer,
+.hanvika-admin-page footer {
+    color: rgba(240,250,246,.86) !important;
+    border-top: 1px solid rgba(255,255,255,.22) !important;
+    background: rgba(3,45,57,.88) !important;
+}
+
+/* Dialogs and dropdowns remain opaque enough to keep form text legible. */
+.hanvika-admin-page .modal-content { color: #173d43; background: #f7fbf9; border: 1px solid #d8e8e3; border-radius: 16px; box-shadow: 0 24px 70px rgba(0,25,35,.28); }
+.hanvika-admin-page .modal-header { border-bottom-color: #dce9e4; background: #edf7f1; }
+.hanvika-admin-page .modal-footer { border-top-color: #dce9e4; }
+
+@media (max-width: 900px) {
+    .hanvika-admin-page .main-content { padding: 22px 20px 30px !important; }
+}
+@media (max-width: 700px) {
+    body.hanvika-admin-page { background-attachment: scroll !important; }
+    .hanvika-admin-page .dashboard-container { display: block !important; overflow: visible !important; }
+    .hanvika-admin-page .sidebar-wrapper { width: 100% !important; min-width: 0 !important; min-height: 0; }
+    .hanvika-admin-page .sidebar-brand { height: 68px; }
+    .hanvika-admin-page .sidebar-brand img { max-width: 170px; max-height: 54px; }
+    .hanvika-admin-page .sidebar-nav-container { padding: 8px 10px; overflow-x: auto; }
+    .hanvika-admin-page .sidebar-menu { display: flex; width: max-content; min-width: 100%; gap: 6px; }
+    .hanvika-admin-page .sidebar-menu li { flex: 0 0 auto; }
+    .hanvika-admin-page .sidebar-submenu-link { margin: 0; padding: 10px 12px; white-space: nowrap; }
+    .hanvika-admin-page .custom-topbar { min-height: 60px; padding: 0 14px !important; }
+    .hanvika-admin-page .main-content { padding: 16px 12px 24px !important; }
+    .hanvika-admin-page .dashboard-header { align-items: flex-start; padding: 16px; }
+    .hanvika-admin-page .dashboard-header > div:last-child,
+    .hanvika-admin-page .dashboard-header > .d-flex { width: 100%; justify-content: flex-start !important; }
+    .hanvika-admin-page .glass-card { padding: 13px !important; border-radius: 15px !important; }
+    .hanvika-admin-page .glass-card.p-0,
+    .hanvika-admin-page .products-panel { padding: 0 !important; }
+    .hanvika-admin-page .kpis { grid-template-columns: repeat(2,minmax(0,1fr)) !important; gap: 10px; }
+    .hanvika-admin-page .kpi { min-height: 92px; padding: 13px; }
+    .hanvika-admin-page .charts { grid-template-columns: 1fr !important; }
+    .hanvika-admin-page .charts .panel:first-child { grid-column: auto !important; }
+    .hanvika-admin-page .products-tools { width: 100%; }
+    .hanvika-admin-page .search-box { min-width: 0; width: 100%; }
+}
+@media (max-width: 390px) {
+    .hanvika-admin-page .kpi-label { font-size: .63rem; }
+    .hanvika-admin-page .kpi-value { font-size: 1.45rem; }
+    .hanvika-admin-page .topbar-title-area h5 { font-size: .95rem; }
+}

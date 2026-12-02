@@ -158,6 +158,7 @@
             display: flex; align-items: center; justify-content: center;
         }
     </style>
+    <link rel="stylesheet" href="<%=request.getContextPath()%>/includes/css/hanvika-admin-polish.css?v=3">
 </head>
 <body class="hanvika-admin-page">
     <div class="loader-overlay" id="pageLoader" style="display: none;">

@@ -121,6 +121,7 @@
             border-radius: 6px;
         }
     </style>
+    <link rel="stylesheet" href="<%=request.getContextPath()%>/includes/css/hanvika-admin-polish.css?v=3">
 </head>
 <body class="hanvika-admin-page">
     <div class="dashboard-container">
