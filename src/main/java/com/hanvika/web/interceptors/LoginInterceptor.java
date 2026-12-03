@@ -116,7 +116,14 @@ public class LoginInterceptor extends HandlerInterceptorAdapter {
 								}
 							}
 							loggedUsers.put(userName, httpSession);
-							response.sendRedirect(request.getContextPath() + "/home" + refresh);
+							Long userTypeId = userInfo.getUserType() != null ? userInfo.getUserType().getId() : null;
+							Long userId = userInfo.getId();
+							long roleId = userTypeId != null ? userTypeId.longValue()
+									: (userId != null && userId.longValue() == 3L ? 3L
+										: (userId != null && userId.longValue() == 2L ? 2L : 1L));
+							String landingPage = roleId == 3L ? "/Pages/SecondaryCodesGrid.jsp"
+									: (roleId == 2L ? "/Pages/PrimaryCodesGrid.jsp" : "/Pages/ProductDashboard.jsp");
+							response.sendRedirect(request.getContextPath() + landingPage + refresh);
 							// response.sendRedirect("QuestionBank/Question.jsp");
 							return false;
 						}
